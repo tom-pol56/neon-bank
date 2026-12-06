@@ -1,6 +1,6 @@
 # NEON BANK
 
-[![check](https://github.com/artempoliakov56/neon-bank/actions/workflows/check.yml/badge.svg)](https://github.com/artempoliakov56/neon-bank/actions/workflows/check.yml)
+[![check](https://github.com/tom-pol56/neon-bank/actions/workflows/check.yml/badge.svg)](https://github.com/tom-pol56/neon-bank/actions/workflows/check.yml)
 
 A made-up digital bank, built code-first as a design portfolio case: the identity check (KYC) a customer goes through on the phone, the bank that opens once they are verified, and the back-office where an operator reviews applications and the bank's alerts. Both apps stand on one design system and share one model of the application and the account.
 

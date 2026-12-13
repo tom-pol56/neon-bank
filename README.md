@@ -17,9 +17,10 @@ A made-up digital bank, built code-first as a design portfolio case: the identit
 | **Demo** (`apps/demo`) | The whole story in one page: the client sends an application on the phone, the operator asks for a part again, the client sends it again, the operator verifies and the bank opens; then a large payment from a contact trips the bank's monitoring, the operator asks where the money came from, the client answers, the operator decides. Hints at the moments where the story crosses sides. | [neon-bank-demo.vercel.app](https://neon-bank-demo.vercel.app) | `pnpm --filter @neon/demo dev` | 5176 |
 | **Back-office** (`apps/backoffice`) | The operator's queue (filters, search, pages) and the application screen: every document in sight, three checks with reasons, history, the decision bar. Alerts from the bank's monitoring: one case per account and rule, beside what the bank knows from the verification; the operator asks for the source of funds, restricts the account or lifts the restriction. Twelve tricky example applications or 120 generated ones; server errors on a switch. | [neon-bank-backoffice.vercel.app](https://neon-bank-backoffice.vercel.app) | `pnpm --filter @neon/backoffice dev` | 5175 |
 | **Client** (`apps/client`) | Registration and identity verification on the phone: document scan, face check, personal details, AML questions, address with proof, review, the bank's answer. Then the bank: Home, Add Money, Send, Request, the card (details, freeze, a limit), Spending, History, Profile; the bank's questions and a restriction, with Contact Support. | [neon-bank-client.vercel.app](https://neon-bank-client.vercel.app) | `pnpm --filter @neon/client dev` | 5174 |
+| **Landing** (`apps/landing`) | The bank's page: coins of six currencies one can throw into the phone, an ID that turns in the hand, a card that freezes under real-time ice, a month of spending in stacks of coins, a loupe over the operator's desk. three.js and WebGL around the kit's own components. | — | `pnpm --filter @neon/landing dev` | 5177 |
 | **Kit playground** (`packages/ui`) | Every component in both themes and three densities. | — | `pnpm --filter @neon/ui dev` | 5173 |
 
-Each app has a prototype strip or panel to reach any state without clicking through: Fill This Screen, Auto-fill, Jump to, the server's answers (Success, Error, No response), Loading and Error screens.
+The demo, the back-office and the client have a prototype strip or panel to reach any state without clicking through: Fill This Screen, Auto-fill, Jump to, the server's answers (Success, Error, No response), Loading and Error screens.
 
 On the phone: identity verification, then the bank it opens.
 
@@ -52,6 +53,7 @@ flowchart LR
   client["<b>apps/client</b><br/>KYC on the phone"]
   backoffice["<b>apps/backoffice</b><br/>the operator's console"]
   demo["<b>apps/demo</b><br/>both, over one store"]
+  landing["<b>apps/landing</b><br/>the bank's page, in 3D"]
   tokens --> ui
   ui --> client
   ui --> backoffice
@@ -59,6 +61,7 @@ flowchart LR
   case --> backoffice
   client --> demo
   backoffice --> demo
+  client --> landing
 ```
 
 - **Tokens** (`packages/tokens`): 53 colour roles in two themes (dark first, as the brand; light derived), densities S / M / L, ten type roles, glass surfaces. The value scripts write DTCG JSON and CSS variables and **fail the build on the first broken rule**: contrast on every surface a colour can sit on, hue difference for states contrast cannot tell apart, the 4 px grid, S < M < L in every size. 545 checks.
@@ -77,7 +80,7 @@ pnpm check:browser    # headless Chrome: every case at six widths, every state, 
 ```
 
 - `pnpm check` runs the token scripts (545 rules), TypeScript, the self-tests of the case model, the queue and the application screen, and ESLint in every app and the kit. It runs in [GitHub Actions](.github/workflows/check.yml) on every push and pull request.
-- `pnpm check:browser` drives the production builds in headless Chrome over the DevTools protocol, without a test framework: 2,091 checks of the application screen (nothing past an edge, nothing moves when a state changes, every outcome of the three checks), 68 of the queue, 46 of the demo's whole loop, 26 of its hints, and 411 of the client's flow and bank. Chrome comes from `CHROME_PATH` or its usual place; pictures land in `tools/check/out`. `pnpm check:browser backoffice` runs one app's checks.
+- `pnpm check:browser` drives the production builds in headless Chrome over the DevTools protocol, without a test framework: 2,091 checks of the application screen (nothing past an edge, nothing moves when a state changes, every outcome of the three checks), 68 of the queue, 46 of the demo's whole loop, 26 of its hints, and 411 of the client's flow and bank. Chrome comes from `CHROME_PATH` or its usual place; pictures land in `tools/check/out`. `pnpm check:browser backoffice` runs one app's checks. The landing is not covered by them yet.
 
 ## Requirements
 

@@ -33,7 +33,7 @@ neon-bank/
 │  └─ shots/         the README's pictures, on the checks' driver
 ```
 
-pnpm workspaces + Turborepo, Vite, React, TypeScript, Tailwind v4. Not built yet: the code audit (`tools/audit`, section 4) and Storybook (section 6). Hosting: three Vercel projects from this repository, the demo, the back-office and the client, each configured by its `vercel.json`; live at the addresses in the README.
+pnpm workspaces + Turborepo, Vite, React, TypeScript, Tailwind v4. Not built yet: the code audit (`tools/audit`, section 4) and Storybook (section 6). Hosting: three Vercel projects from this repository, the demo, the back-office and the client, each configured by its `vercel.json`; live at the addresses in the README. The landing (`apps/landing`) has its `vercel.json` ready for a fourth.
 
 ## 3. Value scripts with built-in checks
 
@@ -60,7 +60,7 @@ Each value script writes its tokens and **exits with an error on the first broke
 
 ## 4. Code checks
 
-**Built:** TypeScript in every package and app (`tsc` in each `check`), and **ESLint** in the kit and the three apps: the same config in each (`eslint.config.js`: JS and TypeScript recommended, the rules of hooks, Vite's fast refresh), `eslint . --max-warnings 0`, a `lint` task in Turborepo that `pnpm check` runs (`turbo run check lint`; alone: `pnpm lint`). A rule switched off for one file says why in the config; whoever next changes that file makes the rule hold and deletes the line.
+**Built:** TypeScript in every package and app (`tsc` in each `check`), and **ESLint** in the kit and the four apps: the same config in each (`eslint.config.js`: JS and TypeScript recommended, the rules of hooks, Vite's fast refresh), `eslint . --max-warnings 0`, a `lint` task in Turborepo that `pnpm check` runs (`turbo run check lint`; alone: `pnpm lint`). A rule switched off for one file says why in the config; whoever next changes that file makes the rule hold and deletes the line.
 
 **Planned, not built (`tools/audit`):** run in the build and in CI, each failing with file and line:
 

@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="UTF-8" />
+<title>The light of the coins</title>
+<p>Makes <code>src/light.bin</code>: change the lamps in <code>src/studio.ts</code>, open this page on the dev server, put the file it saves in place.</p>
+<script type="module">
+  import { bake } from "/src/studio.ts"
+  window.baked = await bake()
+  if (!navigator.webdriver && !location.search) {
+    Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([window.baked])), download: "light.bin" }).click()
+  }
+</script>

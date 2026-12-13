@@ -13,7 +13,7 @@ import { List, ListRow } from "@neon/ui/components/list-row"
 import statusBar from "@/assets/status-bar.svg"
 import { BackgroundLines } from "@/background-lines"
 import { TransactionList } from "@/bank/transactions"
-import { asWritten, inDollars, type Currency } from "./currencies"
+import { asWritten, inDollars, type Currency } from "../coins/currencies"
 
 export type Drop = { id: number; currency: Currency }
 

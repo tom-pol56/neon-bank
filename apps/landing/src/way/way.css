@@ -1,0 +1,39 @@
+/* The way in: the title and the button inside the ring, everything else under it. ring.ts writes --ring, its radius. */
+[data-part="way"] {
+  /* Until the ring is there, and without WebGL. */
+  --ring: 10rem;
+  display: grid;
+  grid-template-rows: minmax(15rem, 1fr) auto auto;
+  justify-items: center;
+  gap: clamp(0.5rem, 2svh, 1.25rem);
+  padding-block: 0 clamp(0.75rem, 2.4svh, 1.5rem);
+}
+[data-ring] {
+  position: relative;
+  isolation: isolate;
+  justify-self: stretch;
+  margin-inline: calc(var(--edge) * -1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--ring) * 0.15);
+}
+[data-ring] h2 { font-size: clamp(1.75rem, calc(var(--ring) * 0.34), 7rem); margin-left: 0; }
+[data-part="way"] > [data-lede] { max-width: none; text-align: center; text-wrap: balance; }
+[data-foot] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  width: 100%;
+}
+[data-foot] nav { display: flex; gap: 1.75rem; }
+[data-foot] a { font-weight: 600; text-underline-offset: 4px; }
+[data-foot] a:hover { text-decoration: underline; }
+[data-foot] a:focus-visible { outline: var(--nb-focus-width) solid var(--nb-focus-ring); outline-offset: var(--nb-focus-offset); }
+
+@media (width < 60rem) or (max-aspect-ratio: 11/10) {
+  [data-foot] { flex-direction: column; text-align: center; }
+}

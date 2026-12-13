@@ -1,12 +1,10 @@
 /*
  * The room the coins' metal reflects: a long lamp above, a tall cool one at the left, a soft one at the eye, a low warm
  * edge at the right. Not part of the page: studio.html blurs it for every roughness and saves light.bin, which the page
- * loads (scene.ts).
+ * loads (room.ts).
  */
 import * as THREE from "three"
-
-/** The size of one face; each next level of roughness is half of it, down to 8. */
-export const FACE = 64
+import { LEVELS } from "./room"
 
 export async function bake() {
   const renderer = new THREE.WebGLRenderer()
@@ -25,7 +23,7 @@ export async function bake() {
   lamp("#9fb4ff", 1.6, 10, 2, [0, -8, 2])
   // Cubes made from files are read mirrored, so the room is built mirrored.
   s.scale.x = -1
-  const target = new THREE.PMREMGenerator(renderer).fromScene(s, 0.03, 0.1, 100, { size: FACE })
+  const target = new THREE.PMREMGenerator(renderer).fromScene(s, 0.03, 0.1, 100, { size: LEVELS[0] })
   const read = new THREE.ShaderMaterial({
     uniforms: { map: { value: target.texture }, side: { value: 0 }, level: { value: 0 }, size: { value: 1 } },
     vertexShader: "void main() { gl_Position = vec4(position.xy, 0.0, 1.0); }",
@@ -41,7 +39,7 @@ export async function bake() {
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), read)
   const parts: Uint16Array[] = []
   for (let side = 0; side < 6; side++) {
-    for (let level = 0, size = FACE; size >= 8; level++, size /= 2) {
+    for (let level = 0, size = LEVELS[0]; level < LEVELS.length; size = LEVELS[++level]) {
       const copy = new THREE.WebGLRenderTarget(size, size, { type: THREE.HalfFloatType })
       Object.assign(read.uniforms, { side: { value: side }, level: { value: level }, size: { value: size } })
       renderer.setRenderTarget(copy)

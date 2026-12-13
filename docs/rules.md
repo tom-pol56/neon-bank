@@ -26,7 +26,7 @@ Rules for whoever builds this project. The machinery behind the rules (value scr
 - **Library first.** If shadcn/ui (Base UI) has it, add it and adjust. If not, compose ours from library parts, not from scratch.
 - **An edit to a library file carries a comment in the code:** what changed and why (decision or reason). Without it, the next update erases it.
 - **Screens are built only from components.** No raw `<button>`, `<input>`, `<select>`, `<table>` where the kit has a component. A missing component is a gap in the kit: add it, never draw a look-alike from `div`s.
-- **Variables, not values:** no hex, no `rgb()`, no px radius, no shadow without a token.
+- **Variables, not values:** no hex, no `rgb()`, no px radius, no shadow without a token. The landing (`apps/landing`) keeps this for its controls, text and colour roles; what it draws as things (metal, ice, plastic, the display titles) has values of its own, beside the drawing.
 - **Disabled is one grey from the palette**, never the control at half opacity (a faded accent still reads as an accent). No `opacity-*` except 0 and 100.
 - **Spacing on a 4 px grid**, radii too. Inside a block the gaps are smaller than the gap to its neighbours; a card is always rounder than its controls.
 - **Type scale only, nothing below 12 px.** Digits of one width (`tabular-nums`) wherever amounts and IDs line up.

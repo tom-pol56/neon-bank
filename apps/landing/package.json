@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "check": "tsc --noEmit",
+    "check": "tsc --noEmit && node src/selftest.ts",
     "lint": "eslint . --max-warnings 0",
     "preview": "vite preview"
   },

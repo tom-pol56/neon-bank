@@ -1,0 +1,28 @@
+/* The card, and the cold. */
+[data-part="freezing"] {
+  /* Where the hand is, from the middle; written by freezing.tsx. */
+  --x: 0;
+  --y: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 6svh, 4.5rem);
+}
+[data-card-stand] { perspective: 1200px; }
+[data-card] {
+  position: relative;
+  width: 342px;
+  zoom: var(--card-size);
+  transform: rotateY(calc(var(--x) * 30deg)) rotateX(calc(var(--y) * -24deg)) rotateZ(-3deg);
+  transition: transform 450ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+[data-card] [data-slot="bank-card"] {
+  box-shadow: 0 22px 44px oklch(0% 0 0 / 0.45);
+  transition: background-color 900ms ease-out;
+}
+[data-card] canvas { position: absolute; pointer-events: none; }
+[data-frozen] [data-card] {
+  transform: none;
+  transition: transform 260ms cubic-bezier(0.2, 1.6, 0.4, 1);
+}

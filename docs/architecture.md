@@ -27,13 +27,16 @@ neon-bank/
 ├─ apps/
 │  ├─ client/        KYC and the bank, a mobile web app (in a phone frame on desktop)
 │  ├─ backoffice/    operator console: queue, application screen, decisions, alerts, history
-│  └─ demo/          both apps side by side, one shared state; the client in an iframe
+│  ├─ demo/          both apps side by side, one shared state; the client in an iframe
+│  └─ landing/       the bank's page: a folder for each block, `coins/` and `page/` for what they share
 ├─ tools/
 │  ├─ check/         headless browser: the application screen, the queue, the client, the demo and its hints, contact sheets
 │  └─ shots/         the README's pictures, on the checks' driver
 ```
 
 pnpm workspaces + Turborepo, Vite, React, TypeScript, Tailwind v4. Not built yet: the code audit (`tools/audit`, section 4) and Storybook (section 6). Hosting: four Vercel projects from this repository, the demo, the back-office, the client and the landing, each configured by its `vercel.json`; live at the addresses in the README.
+
+**The landing** is a page and not a screen of the product. Its phone, cards, ID, buttons and switch are the kit's and the client's own parts; round them it draws with three.js (the coins, the ring), plain WebGL (the ice) and CSS (the ID that turns, the loupe). Each scene has its own canvas, is loaded and made when its block is a screen away, is drawn only in sight, and stands still for a visitor who asked for less motion; without WebGL the words and the buttons stay. The light the metal reflects is blurred beforehand: `studio.html` on the dev server makes `src/coins/light.bin`.
 
 ## 3. Value scripts with built-in checks
 

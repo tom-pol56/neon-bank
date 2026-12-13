@@ -7,42 +7,72 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { balance, formatMoney, type Account } from "@neon/case"
 import { Button, buttonVariants } from "@neon/ui/components/button"
 import { Wordmark } from "@/wordmark"
-import { asWritten, CURRENCIES, inDollars } from "./currencies"
-import { DEMO } from "./links"
+import { asWritten, CURRENCIES, inDollars, type Currency } from "../coins/currencies"
+import { DEMO } from "../page/links"
+import { Lede, Title, turn } from "../page/words"
 import { Phone, type Drop } from "./phone"
 import type { Scene } from "./scene"
-import { useTall } from "./sizes"
 
 /** Asked for at once, beside the page itself. */
 const sceneCode = import("./scene")
 /** The screen comes in together with the coins, but the text never waits for them longer than this. */
 const PATIENCE = 1200
-/** The order in which things come in. */
-const turn = (i: number) => ({ "--turn": i }) as CSSProperties
+/** The phone as the app draws it, and how small and how large it may be shown. */
+const PHONE = { width: 390, height: 844, least: 0.3, most: 1.15 }
 
-export function Hero({ account }: { account: Account }) {
-  const recent = useMemo(() => [...account.ledger].reverse(), [account])
-  const [drops, setDrops] = useState<Drop[]>([])
+/** Makes the phone as large as its place lets it be: writes --fit on `stand`. */
+function useFit(tall: boolean) {
+  const place = useRef<HTMLDivElement>(null)
+  const stand = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const area = place.current!
+    const fit = () => {
+      // The rest of the place is the coins'.
+      const byHeight = (area.clientHeight * 0.88) / PHONE.height
+      const byWidth = (area.clientWidth * (tall ? 0.5 : 0.48)) / PHONE.width
+      stand.current!.style.setProperty("--fit", String(Math.max(PHONE.least, Math.min(PHONE.most, byHeight, byWidth))))
+    }
+    fit()
+    const resize = new ResizeObserver(fit)
+    resize.observe(area)
+    return () => resize.disconnect()
+  }, [tall])
+  return { place, stand }
+}
+
+export function Hero({ account, tall }: { account: Account; tall: boolean }) {
   const hero = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const stage = useRef<HTMLDivElement>(null)
-  const stand = useRef<HTMLDivElement>(null)
   const phone = useRef<HTMLDivElement>(null)
-  const [on, setOn] = useState(false)
   const slot = useRef<HTMLDivElement>(null)
   const scene = useRef<Scene | null>(null)
+  const { place, stand } = useFit(tall)
+  const [on, setOn] = useState(false)
 
+  /** The newest first. */
+  const [drops, setDrops] = useState<Drop[]>([])
   const land = useCallback((code: string) => {
     const currency = CURRENCIES.find((c) => c.code === code)!
-    setDrops((d) => [{ id: (d[0]?.id ?? 0) + 1, currency }, ...d])
+    setDrops((before) => [{ id: before.length + 1, currency }, ...before])
   }, [])
+  const pick = ({ code }: Currency) => {
+    if (scene.current) scene.current.drop(code)
+    else land(code)
+  }
 
   useEffect(() => {
     let gone = false
     const late = setTimeout(() => setOn(true), PATIENCE)
     void sceneCode.then(async ({ createScene }) => {
       if (gone || !hero.current || !canvas.current || !phone.current || !stand.current) return
-      const made = await createScene({ hero: hero.current, canvas: canvas.current, stand: stand.current, phone: phone.current, slot: () => slot.current, onLand: land })
+      const made = await createScene({
+        hero: hero.current,
+        canvas: canvas.current,
+        stand: stand.current,
+        phone: phone.current,
+        slot: () => slot.current,
+        onLand: land,
+      })
       if (gone) return made?.dispose()
       scene.current = made
       setOn(true)
@@ -54,19 +84,9 @@ export function Hero({ account }: { account: Account }) {
       scene.current?.dispose()
       scene.current = null
     }
-  }, [land])
+  }, [land, stand])
 
-  // The phone is as large as its place lets it be, with room left for the coins beside it.
-  const tall = useTall()
-  useLayoutEffect(() => {
-    const place = stage.current!
-    const fit = () => stand.current!.style.setProperty("--fit", String(Math.max(0.3, Math.min((place.clientHeight * 0.88) / 844, (place.clientWidth * (tall ? 0.5 : 0.48)) / 390, 1.15))))
-    fit()
-    const resize = new ResizeObserver(fit)
-    resize.observe(place)
-    return () => resize.disconnect()
-  }, [tall])
-
+  const recent = useMemo(() => [...account.ledger].reverse(), [account])
   const total = balance(account) + drops.reduce((sum, d) => sum + inDollars(d.currency), 0)
   const last = drops[0]?.currency
 
@@ -77,26 +97,31 @@ export function Hero({ account }: { account: Account }) {
         <p data-come style={turn(0)} className="text-sm text-fg-secondary">A concept bank by Artem Poliakov</p>
       </header>
       <div data-words>
-        <h1 aria-label="Any coin. One card.">
-          <span data-line-up aria-hidden><span style={turn(0)}>Any coin.</span></span>
-          <span data-line-up aria-hidden><span style={turn(1)}>One card.</span></span>
-        </h1>
-        <p data-lede data-come style={turn(3)} className="text-fg-secondary">Throw in euros, pounds or yen. They land on your NEON BANK card in dollars.</p>
-        <div data-come style={turn(4)} className="flex flex-wrap gap-4">
+        <Title as="h1" lines={["Any coin.", "One card."]} />
+        <Lede at={3}>Throw in euros, pounds or yen. They land on your NEON BANK card in dollars.</Lede>
+        <div data-come style={turn(4)}>
           <a href={DEMO} className={buttonVariants()}>Open the Demo</a>
         </div>
         <div data-pick data-come style={turn(5)}>
           <p className="text-sm text-fg-secondary">Drag a coin into the phone, or pick one</p>
           <div className="flex gap-2" data-density="m">
             {CURRENCIES.map((c) => (
-              <Button key={c.code} variant="tonal" size="icon" aria-label={`Add ${asWritten(c)}`} style={{ "--tone": `var(--nb-color-${c.tone})` } as React.CSSProperties} className="text-(color:--tone)" onClick={() => { if (scene.current) scene.current.drop(c.code); else land(c.code) }}>
+              <Button
+                key={c.code}
+                variant="tonal"
+                size="icon"
+                aria-label={`Add ${asWritten(c)}`}
+                style={{ "--tone": `var(--nb-color-${c.tone})` } as CSSProperties}
+                className="text-(color:--tone)"
+                onClick={() => pick(c)}
+              >
                 {c.sign}
               </Button>
             ))}
           </div>
         </div>
       </div>
-      <div ref={stage} data-stage>
+      <div ref={place} data-stage>
         <div ref={stand} data-fit>
           <Phone ref={phone} slot={slot} balance={total} number={account.card!.number} expires={account.card!.expires} recent={recent} drops={drops} />
         </div>

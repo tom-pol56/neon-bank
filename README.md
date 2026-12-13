@@ -79,8 +79,8 @@ pnpm check            # token rules, types, self-tests of the model and the scre
 pnpm check:browser    # headless Chrome: every case at six widths, every state, keyboard, real mouse and key events
 ```
 
-- `pnpm check` runs the token scripts (545 rules), TypeScript, the self-tests of the case model, the queue and the application screen, and ESLint in every app and the kit. It runs in [GitHub Actions](.github/workflows/check.yml) on every push and pull request.
-- `pnpm check:browser` drives the production builds in headless Chrome over the DevTools protocol, without a test framework: 2,091 checks of the application screen (nothing past an edge, nothing moves when a state changes, every outcome of the three checks), 68 of the queue, 46 of the demo's whole loop, 26 of its hints, and 411 of the client's flow and bank. Chrome comes from `CHROME_PATH` or its usual place; pictures land in `tools/check/out`. `pnpm check:browser backoffice` runs one app's checks. The landing is not covered by them yet.
+- `pnpm check` runs the token scripts (545 rules), TypeScript, the self-tests of the case model, the queue, the application screen and the landing, and ESLint in every app and the kit. It runs in [GitHub Actions](.github/workflows/check.yml) on every push and pull request.
+- `pnpm check:browser` drives the production builds in headless Chrome over the DevTools protocol, without a test framework: 2,091 checks of the application screen (nothing past an edge, nothing moves when a state changes, every outcome of the three checks), 68 of the queue, 46 of the demo's whole loop, 26 of its hints, and 411 of the client's flow and bank. Chrome comes from `CHROME_PATH` or its usual place; pictures land in `tools/check/out`. `pnpm check:browser backoffice` runs one app's checks. The landing is not covered by them yet: its sums, stacks and physics have a self-test, the page itself was checked by hand.
 
 ## Requirements
 

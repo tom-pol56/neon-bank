@@ -1,0 +1,33 @@
+/* Spending: the words in the corner, the stacks over the rest. */
+[data-part="spending"] > * { pointer-events: none; }
+[data-labels] {
+  position: absolute;
+  inset: 0;
+}
+[data-labels] li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(0.75rem, 1.25vw, 1.25rem);
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--nb-color-text-secondary);
+}
+[data-labels] b {
+  font-size: clamp(0.875rem, 1.9vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--nb-color-text-primary);
+  transition: color 200ms ease-out;
+}
+[data-labels] li[data-now] b { color: var(--tone); }
+
+/* Upright: the same condition as in sizes.ts. */
+@media (width < 40rem) or (max-aspect-ratio: 11/10) {
+  [data-part="spending"] { min-height: max(100svh, 34rem); }
+  [data-labels] b { font-size: clamp(0.8125rem, 2.4vw, 1.5rem); letter-spacing: -0.04em; }
+  [data-labels] li { font-size: clamp(0.6875rem, 1.7vw, 1rem); }
+}

@@ -1,0 +1,143 @@
+/* The first screen: the words, the phone and the coins over them. */
+[data-hero] {
+  display: grid;
+  min-height: max(100svh, 25rem);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(1rem, 3.5vw, 3rem);
+  padding-inline: var(--edge);
+}
+/* The text stands over the coins and the lines, so nothing thrown about hides it. */
+[data-top],
+[data-words],
+[data-words] > *,
+[data-small] {
+  position: relative;
+  z-index: 3;
+}
+[data-top] {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: clamp(0.5rem, 2svh, 1.25rem) 0;
+  margin-inline: -0.25rem;
+}
+[data-words] {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.875rem, 3.4svh, 2rem);
+  padding-block: 0.5rem 1rem;
+}
+[data-words] h1 {
+  font-size: var(--title);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  font-weight: 600;
+  margin-left: -0.05em;
+}
+[data-pick] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+[data-small] {
+  grid-column: 1 / -1;
+  padding-bottom: 1.25rem;
+}
+
+/* The phone keeps its 390 × 844 and is scaled as a whole: hero.tsx writes --fit from the place it has here. */
+[data-stage] {
+  contain: size;
+  display: grid;
+  place-items: center;
+}
+[data-fit] {
+  width: calc(390px * var(--fit));
+  height: calc(844px * var(--fit));
+}
+[data-phone] {
+  transform: scale(var(--fit));
+  transform-origin: 0 0;
+  border-radius: var(--phone-edge);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, white 22%, transparent),
+    0 0 0 10px oklch(13% 0 0),
+    0 0 0 11px color-mix(in oklab, white 26%, transparent);
+}
+
+[data-coins] {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  width: 100%;
+  /* Goes on under the next block, so a coin low on the screen is not cut by its edge. */
+  height: calc(100% + 24svh);
+  pointer-events: none;
+}
+[data-hero][data-over] { cursor: grab; }
+[data-hero][data-held] { cursor: grabbing; user-select: none; }
+
+/* It slides up from under the page, with the title. */
+[data-phone] { translate: 0 120svh; }
+[data-on] [data-phone] {
+  translate: none;
+  transition: translate 1.25s cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+}
+
+/* The slot: a neon tube across the screen, that flares when a coin goes in. */
+[data-slot-line] {
+  align-self: center;
+  width: 246px;
+  height: 4px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: var(--nb-color-brand-strong);
+  box-shadow: 0 0 12px 1px color-mix(in oklab, var(--nb-color-brand-strong) 55%, transparent);
+}
+[data-slot-line][data-lit] { animation: slot-flare 900ms var(--nb-ease-out); }
+@keyframes slot-flare {
+  0% { box-shadow: 0 0 90px 26px color-mix(in oklab, var(--nb-color-brand-strong) 85%, transparent); transform: scaleX(1.08); }
+}
+[data-coin-mark] {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--tone);
+  color: var(--nb-color-tile-ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.drop-row { animation: drop-row 500ms var(--nb-ease-out); }
+@keyframes drop-row {
+  0% { opacity: 0; transform: translateY(-1rem); }
+}
+
+/* Upright: the same condition as in sizes.ts. */
+@media (width < 40rem) or (max-aspect-ratio: 11/10) {
+  [data-hero] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto minmax(18.5rem, 1fr) auto auto;
+    justify-items: start;
+    row-gap: clamp(0.75rem, 1.9svh, 1.75rem);
+  }
+  [data-top], [data-stage] { justify-self: stretch; }
+  /* Its parts stand in the column of the page: the phone comes before the coins to pick. */
+  [data-words] { display: contents; }
+  [data-stage] { order: 1; }
+  [data-pick] { order: 2; justify-self: center; align-items: center; }
+  [data-small] { order: 3; justify-self: center; }
+  [data-top] p { max-width: 8rem; text-align: right; }
+}
+
+/* Too low for everything: what can be missed goes. */
+@media (height < 30rem) {
+  [data-small] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot-line][data-lit], .drop-row { animation: none; }
+}

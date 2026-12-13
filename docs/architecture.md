@@ -33,7 +33,7 @@ neon-bank/
 │  └─ shots/         the README's pictures, on the checks' driver
 ```
 
-pnpm workspaces + Turborepo, Vite, React, TypeScript, Tailwind v4. Not built yet: the code audit (`tools/audit`, section 4) and Storybook (section 6). Hosting: three Vercel projects from this repository, the demo, the back-office and the client, each configured by its `vercel.json`; live at the addresses in the README. The landing (`apps/landing`) has its `vercel.json` ready for a fourth.
+pnpm workspaces + Turborepo, Vite, React, TypeScript, Tailwind v4. Not built yet: the code audit (`tools/audit`, section 4) and Storybook (section 6). Hosting: four Vercel projects from this repository, the demo, the back-office, the client and the landing, each configured by its `vercel.json`; live at the addresses in the README.
 
 ## 3. Value scripts with built-in checks
 

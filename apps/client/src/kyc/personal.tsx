@@ -1,11 +1,8 @@
 /*
- * Personal information (mockups 2.10.1–2.10.4) and Background Information (2.11.1).
- * From the mockups: name, middle name «if applicable», last name, gender and date of birth; country of residence,
- * country of the passport, «politically exposed person»; fields with floating labels, errors under them, «Next» and
- * «Done» at the bottom.
- * Mine (UX audit): the fields come filled in from the document, to check rather than type; the date of birth is
- * typed (DD/MM/YYYY) and must make you 18 or older; tax residence and tax ID, and where your money comes from (AML
- * questions the mockups lack); the PEP question says what it means; «information is true» moves to the summary.
+ * Personal Information comes filled in from the document, to check rather than type; the date of birth is typed
+ * (DD/MM/YYYY) and must make you 18 or older. Background Information asks what a bank must know by law: where one lives
+ * and pays tax, where the money comes from, and whether one is politically exposed, with what that means.
+ * «The information is true» is confirmed once, in the summary.
  */
 import { useState } from "react"
 import { COUNTRY_ITEMS, FUNDS, GENDERS } from "@neon/case"

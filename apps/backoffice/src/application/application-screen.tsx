@@ -9,10 +9,13 @@
 import { useRef } from "react"
 import { PARTS, type Part } from "@neon/case"
 import { AccountPanel } from "./account-panel.tsx"
+import { CaseHeader, CaseNotice } from "./case-header.tsx"
+import { useCase } from "./case.tsx"
 import { DecisionBar } from "./decision-bar.tsx"
+import { History } from "./history.tsx"
+import { FindingList, Panel } from "./panel.tsx"
 import { PartDecision } from "./part-decision.tsx"
 import { AddressCard, FaceCard, PersonalCard } from "./part-cards.tsx"
-import { CaseHeader, CaseNotice, FindingList, History, Panel, useCase } from "./parts.tsx"
 import { useReview } from "./use-review.ts"
 
 // Two columns from 1200, the screen's own width; below it the columns dissolve and the cards stand in one.
@@ -35,7 +38,7 @@ export function ApplicationScreen() {
       <CaseHeader />
       <main className="flex flex-1 p-(--nb-page-px)">
         <div className="mx-auto flex w-full max-w-400 min-w-0 flex-col gap-(--nb-section-gap)">
-          <CaseNotice wide />
+          <CaseNotice />
           <div className="@min-[48rem]/case:hidden">
             <Panel title="What to Check">
               <FindingList list={ordered} name={(f) => PARTS.find((p) => p.blocks.includes(f.block))!.label} />

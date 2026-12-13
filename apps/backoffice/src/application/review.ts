@@ -1,8 +1,8 @@
 /*
  * What the three checks add up to, as plain logic: the status is never set by hand, it follows.
- *   Confirm marks a part. The third approval verifies by itself. A request or a rejection is sent by its own button
- *: a rejection as soon as a final reason is confirmed, the other parts still open to
- *   check; a request once all three are confirmed, so the client is asked once.
+ *   Confirm marks a part. The third approval verifies by itself. A request or a rejection is sent by its own button:
+ *   a rejection as soon as a final reason is confirmed, the other parts still open to check; a request once all three
+ *   are confirmed, so the client is asked once.
  * Every decision names its operator. A request keeps the parts approved, so after the client sends again only the
  * parts asked for wait for a check, not all three again.
  * A Reject has one reason or more: reasons the client can fix go together; a reason that closes the
@@ -62,7 +62,7 @@ export function pickReasons(before: string[], after: string[]): string[] {
 
 /**
  * A comment is required for «Other», and to approve a part where a problem was found: an expired document or
- * another face is not approved silently, the history keeps why (the review, point 4).
+ * another face is not approved silently, the history keeps why.
  */
 export function needsNote({ choice, reasons }: Answer, problem = false) {
   if (choice === "approve") return problem

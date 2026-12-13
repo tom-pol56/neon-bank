@@ -1,8 +1,8 @@
 /*
  * Face check:
- *   Before the Face Check — mine (UX audit): what is taken, why, how long it is kept, and an explicit consent to
+ *   Before the Face Check — what is taken, why, how long it is kept, and an explicit consent to
  *     processing biometric data; the mockups go straight to the camera;
- *   Face Check — mockups 2.6.1 / 2.6.2: an oval frame over the camera, one instruction at a time («Look straight»,
+ *   Face Check — an oval frame over the camera, one instruction at a time («Look straight»,
  *     «Turn your head to the left»…), «Analyzing…»; the frame turns lime when the face is in it; «Face not
  *     recognised» with Try Again when the check fails (server switch: Error), the connection message on No response.
  */
@@ -62,7 +62,7 @@ export function FaceCheck({ onBack, onDone }: { onBack: () => void; onDone: () =
   const done = useRef(onDone)
   useEffect(() => { done.current = onDone }, [onDone])
 
-  // The prototype's 2.6.2 → 2.6.1: out of the oval for 0.8 s, then 1.6 s into it.
+  // The head comes in: out of the oval for 0.8 s, then 1.6 s into it.
   useEffect(() => {
     if (state !== "out" && state !== "centring") return
     const t = setTimeout(() => setState(state === "out" ? "centring" : "moves"), state === "out" ? 800 : 1600)

@@ -81,7 +81,7 @@ export const LIMITS = { perTransfer: 5_000_00, perDay: 10_000_00, topUp: 10_000_
 /** The monthly limits a client may choose for the card, in whole dollars. */
 export const CARD_LIMIT = { min: 100_00, max: 10_000_00, start: 2_000_00 }
 export const COMMENT_MAX = 140
-/** Transfers between NEON BANK customers are free, as the mockups say («Transfer fee: $0.00»). */
+/** Transfers between NEON BANK customers are free. */
 export const TRANSFER_FEE = 0
 
 export type MoneyAction =

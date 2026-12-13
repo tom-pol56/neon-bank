@@ -1,9 +1,9 @@
 /*
  * The two overview screens of verification, as in the mockups:
- *   Verify Your Identity — mockups 2.1.1 / 2.5.1 / 2.7.1 «Let's continue!»: a card for the document and one for the
+ *   Verify Your Identity — a card for the document and one for the
  *     face check, «Scan» until done, then the card turns lime and offers «Retake»; Continue once both are done;
- *     «Skip» at the top right becomes «Later» (UX audit: say what skipping means — the account stays limited);
- *   Personal Data — mockups 2.9.1 / 2.12.1 / 2.14.1: personal information and the address, «Add» then «Edit».
+ *     «Skip» at the top right is «Later»: it says what skipping means, the account stays limited;
+ *   Personal Data — personal information and the address, «Add» then «Edit».
  */
 import { countryName, docTitle } from "@neon/case"
 import { Button } from "@neon/ui/components/button"

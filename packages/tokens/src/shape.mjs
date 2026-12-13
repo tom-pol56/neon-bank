@@ -13,7 +13,7 @@
 export const DENSITY = [
   ['control-h', 'Height of buttons, and of fields that sit in one row with a button', 32, 40, 48],
   // Taller than control-h in M and L: a floating label and the value need two lines inside (chosen
-  // after comparing 48 and 56 on screens 2.10.x). In S fields take their label outside, so they match buttons.
+  // after comparing 48 and 56 on the forms). In S fields take their label outside, so they match buttons.
   ['field-h', 'Height of fields and selects', 32, 48, 56],
   ['control-px', 'Side padding of a text button', 12, 16, 24],
   ['field-px', 'Side padding inside a field', 8, 12, 16],
@@ -57,7 +57,7 @@ export const SPACE = [0, 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80];
 // Icon sizes (Lucide)
 export const ICON = [12, 16, 20, 24];
 
-// Edge widths. Buttons carry a 2 px edge: at 1 px the outline of a pill read as too thin (owner).
+// Edge widths. Buttons carry a 2 px edge: at 1 px the outline of a pill read as too thin.
 export const BORDER = { field: 1, button: 2 };
 
 // Floating label inside a field (densities M and L): a 12/16 caption above the value, the value in a 20 px line box,

@@ -1,12 +1,10 @@
 /*
- * The back-office's frame. The bar on every page holds the product and who is signed in.
- * The two sections, Applications and Alerts, moved out of it into the page: folder tabs (the kit's FolderTabs)
- * standing on the block they switch, at the same place on every page: on the lists they join the list's card, on a
- * case or an alert its header, the current section marked, Alerts with how many wait for a decision. In S, 8 px under
- * the bar: a case keeps every document and Confirm on the first screen, so the tabs cost it no height;
- * the Applications and Alerts tabs are also the way back, in place of the buttons beside the title.
+ * The back-office's frame. The bar on every page holds the product and who is signed in. Under it the two sections,
+ * Applications and Alerts, are folder tabs standing on the block they switch, at the same place on every page: on the
+ * lists they join the list's card, on a case or an alert its header, the current one marked, Alerts with how many wait
+ * for a decision. In S, 8 px under the bar: a case keeps every document and Confirm on the first screen.
  */
-import type { ReactNode } from "react"
+import type { ComponentProps, ReactNode } from "react"
 import { needsDecision } from "@neon/case"
 import { OPERATORS } from "@neon/case/examples"
 import { FolderTabs } from "@neon/ui/components/folder-tabs"
@@ -14,10 +12,12 @@ import { ArrowBackIcon } from "@neon/ui/components/icons"
 import { follow } from "./navigation.ts"
 import { useAccounts } from "./prototype.tsx"
 
-/** The queue as it was left (its filter, search, order and page), kept for the tab by the queue screen. */
+/** Where the queue screen keeps the queue as it was left (its filter, search, order and page), for the tab. */
+export const QUEUE_KEY = "nb-backoffice-queue"
+
 export function queueLink() {
   try {
-    return sessionStorage.getItem("nb-backoffice-queue") || "?"
+    return sessionStorage.getItem(QUEUE_KEY) || "?"
   } catch {
     return "?"
   }
@@ -25,7 +25,12 @@ export function queueLink() {
 
 const initials = (name: string) => name.split(" ").map((w) => w[0]).join("").slice(0, 2)
 
-export type Section = "applications" | "alerts"
+type Section = "applications" | "alerts"
+
+/** A link inside the back-office: it moves to the page without loading it. */
+export function TextLink({ className, ...props }: ComponentProps<"a">) {
+  return <a onClick={follow} className={`text-sm font-semibold text-(color:--nb-link-fg) outline-none hover:underline focus-visible:focus-ring ${className ?? ""}`} {...props} />
+}
 
 export function AppBar() {
   const operator = OPERATORS[0]!
@@ -72,15 +77,15 @@ export function SectionTabs({ section, aside, className }: { section: Section; a
 }
 
 /**
- * The way back to a list from one of its items, first in the item's header («only the tab
- * takes me back, which is not natural»). The queue keeps its filters and page (`queueLink`).
+ * The way back to a list from one of its items, first in the item's header: the tab alone does not read as a way back.
+ * The queue keeps its filters and page (`queueLink`).
  */
 export function BackLink({ to }: { to: Section }) {
   const [href, label] = to === "applications" ? [queueLink(), "Applications"] : ["?alerts", "Alerts"]
   return (
-    <a href={href} onClick={follow} data-back className="-ml-1 inline-flex shrink-0 items-center gap-1 rounded-(--nb-radius-control) px-1 text-sm font-semibold text-(color:--nb-link-fg) outline-none hover:underline focus-visible:focus-ring">
+    <TextLink href={href} data-back className="-ml-1 inline-flex shrink-0 items-center gap-1 rounded-(--nb-radius-control) px-1">
       <ArrowBackIcon aria-hidden className="size-4" />
       {label}
-    </a>
+    </TextLink>
   )
 }

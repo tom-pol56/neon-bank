@@ -1,14 +1,14 @@
 /*
  * Identity document, step by step:
- *   Choose Your Document — issuing country, then the document type (UX audit: the mockups go straight to a scanner
- *     that does not know what it is looking for);
- *   Camera Access — mockups 2.2.1 / 2.3.2: a card with a switch; if access is refused, a dialog says how to allow it;
- *   Scanner — mockup 2.4.1 and its prototype: the photo moves into focus, the frame turns lime, «Analyzing…», and
+ *   Choose Your Document — issuing country, then the document type: a scanner has to know what it is
+ *     looking for;
+ *   Camera Access — a card with a switch; if access is refused, a dialog says how to allow it;
+ *   Scanner — the photo moves into focus, the frame turns lime, «Analyzing…», and
  *     the photo takes itself (kyc/scene.tsx); the shutter stays for doing it by hand; one side at a time;
- *   Check the Photo — mine (UX audit): the shot with what was checked, Retake or Use Photo; a failed check says
+ *   Check the Photo — the shot with what was checked, Retake or Use Photo; a failed check says
  *     what to fix.
- * The prototype has no camera: the «camera» shows the mockup's photo with a specimen card, and the server switch decides whether the shot
- * passes (Success), fails a check (Error) or never uploads (No response).
+ * The prototype has no camera: the «camera» shows a photo with a specimen card, and the server's answer decides whether
+ * the shot passes, fails a check or never uploads.
  */
 import { useEffect, useRef, useState } from "react"
 import { COUNTRY_ITEMS, docTypesFor, SPECIMEN, type DocType } from "@neon/case"
@@ -99,7 +99,7 @@ export function CameraAccess({ onBack, onGranted }: { onBack: () => void; onGran
         </CardContent>
       </Card>
       {error && <FieldError>{error}</FieldError>}
-      <FieldDescription>Prototype: Success allows the camera, Error refuses it.</FieldDescription>
+      <FieldDescription>Prototype: the camera is drawn, nothing is filmed.</FieldDescription>
       <Dialog
         open={refused}
         onOpenChange={setRefused}

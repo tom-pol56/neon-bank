@@ -4,12 +4,12 @@
  * verification: a salary earner receiving $12,345.67 from a stranger is the question.
  */
 import { balance, countryName, formatMoney, FUNDS, optionLabel, partyName, RULES, type ReviewEntry } from "@neon/case"
-import { Badge } from "@neon/ui/components/badge"
 import { Card, CardContent, CardTitle } from "@neon/ui/components/card"
 import { DetailList } from "@neon/ui/components/detail-list"
 import { Timeline, TimelineItem } from "@neon/ui/components/timeline"
-import { formatMoment } from "../application/view.ts"
-import { follow } from "../navigation.ts"
+import { cardInWords, LastTransactions, OpenOrRestricted } from "../account.tsx"
+import { formatBytes, formatMoment } from "../application/view.ts"
+import { TextLink } from "../shell.tsx"
 import { whatHappened, type AlertRow } from "./alerts.ts"
 
 const STEP: Record<ReviewEntry["type"], { title: string; tone: "neutral" | "info" | "success" | "warning" | "error" }> = {
@@ -22,7 +22,6 @@ const STEP: Record<ReviewEntry["type"], { title: string; tone: "neutral" | "info
   payment: { title: "Another payment", tone: "warning" },
   appeal: { title: "The client asks for a review", tone: "info" },
 }
-const kb = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`)
 
 /** Why the rule fired, and every payment of the case, the newest first: a new one joins here while the page is open. */
 export function WhatHappened({ row }: { row: AlertRow }) {
@@ -64,7 +63,7 @@ export function WhatTheBankKnows({ row }: { row: AlertRow }) {
     <Card as="section" aria-labelledby="known">
       <CardContent className="flex items-center justify-between gap-2">
         <CardTitle as="h2" id="known">What the bank knows from the verification</CardTitle>
-        {a && <a href={`?case=${a.id}`} onClick={follow} className="text-sm font-semibold text-(color:--nb-link-fg) outline-none hover:underline focus-visible:focus-ring">{a.id}</a>}
+        {a && <TextLink href={`?case=${a.id}`}>{a.id}</TextLink>}
       </CardContent>
       <CardContent>
         {a ? (
@@ -95,7 +94,7 @@ export function ClientAnswer({ answer }: { answer: NonNullable<AlertRow["review"
           items={[
             ["Where it came from", optionLabel(FUNDS, answer.source)],
             ["Note", answer.note || "—"],
-            ["Document", `${answer.proof.name}, ${kb(answer.proof.bytes)}`],
+            ["Document", `${answer.proof.name}, ${formatBytes(answer.proof.bytes)}`],
           ]}
         />
       </CardContent>
@@ -105,30 +104,23 @@ export function ClientAnswer({ answer }: { answer: NonNullable<AlertRow["review"
 
 /** The account now: balance, card, and the last transactions, the case's own in bold. */
 export function AccountCard({ row }: { row: AlertRow }) {
-  const { review: r, account } = row
+  const { review, account } = row
   return (
     <Card as="section" aria-labelledby="account">
       <CardContent className="flex items-center justify-between gap-2">
         <CardTitle as="h2" id="account">The account</CardTitle>
-        {account.restriction ? <Badge variant="error">Restricted</Badge> : <Badge variant="success">Open</Badge>}
+        <OpenOrRestricted account={account} />
       </CardContent>
       <CardContent className="flex flex-col gap-3">
         <DetailList
           inline
           items={[
             ["Balance", formatMoney(balance(account))],
-            ["Card", account.card ? (account.card.frozen ? `Frozen, ending ${account.card.number.slice(-4)}` : `In use, ending ${account.card.number.slice(-4)}`) : "—"],
+            ["Card", cardInWords(account)],
             ["Transactions", String(account.ledger.length)],
           ]}
         />
-        <ul aria-label="The last transactions" className="flex flex-col divide-y divide-line-subtle text-sm">
-          {[...account.ledger].reverse().slice(0, 6).map((x) => (
-            <li key={x.id} className={`flex items-baseline justify-between gap-3 py-1.5 ${r.transactions.includes(x.id) ? "font-semibold" : ""}`}>
-              <span className="min-w-0 truncate">{partyName(x.party)} <span className="text-fg-secondary">· {formatMoment(x.at)}</span></span>
-              <span className="shrink-0 tabular-nums">{x.kind === "received" || x.kind === "top-up" ? "+" : "−"}{formatMoney(x.amount)}</span>
-            </li>
-          ))}
-        </ul>
+        <LastTransactions account={account} most={6} own={review.transactions} />
       </CardContent>
     </Card>
   )

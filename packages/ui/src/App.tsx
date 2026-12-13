@@ -66,7 +66,7 @@ function EmailField({ id }: { id: string }) {
   )
 }
 
-// Personal information, as on screens 2.10.1–2.10.3: floating labels, a hint under an optional field, an error.
+// Personal information, as in the client: floating labels, a hint under an optional field, an error.
 function NameFields({ p }: { p: string }) {
   const [first, setFirst] = useState("")
   const [middle, setMiddle] = useState("")

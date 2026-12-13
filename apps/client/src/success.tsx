@@ -1,5 +1,5 @@
 /*
- * Success screen, as the mockups draw it (1.5.1, 2.8.1, 2.15.1): the big lime check in two grey rings and the
+ * Success screen: the big lime check in two grey rings and the
  * scattered dots around it, the title, a white 16 px message and a grey 14 px note, centred; one action.
  * The mark is the kit's ResultMark: a filled centre and two waves in the outcome's colour; success
  * lime with the check, asked again lavender with the «again» arrow, rejected red with a cross.

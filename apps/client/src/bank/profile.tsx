@@ -1,10 +1,8 @@
 /*
- * Profile (the mockups' last tab): who the client is, the state of the verification, the account's
- * details for a bank transfer, the linked phone, the limits, and Log Out, which every bank has and ours did not.
- * A tab: its title in the top bar. Shown before verification too, so a client who waits can still log out.
- * The picture (not set from the start): initials until the client chooses one of a few generated
- * faces in a sheet; Change Photo and Remove Photo after. The way in is the picture itself with a camera badge
- * (the «Add Photo» button covered the name and e-mail), as most apps do.
+ * Profile, a tab: who the client is, the state of the verification, the account's details for a bank transfer, the
+ * linked phone, the limits, and Log Out. Shown before verification too, so a client who waits can still log out.
+ * The picture: initials until the client chooses one of a few generated faces in a sheet; Change Photo and Remove Photo
+ * after. The way in is the picture itself with a camera badge, as in most apps: a button would cover the name and e-mail.
  */
 import { useState } from "react"
 import { formatMoney, sentOn, type Account, type Application } from "@neon/case"
@@ -84,9 +82,7 @@ export function Profile({ name, email, phone, account, application, photo, onPho
           {phone && <span className="text-base tabular-nums">{phone}</span>}
           <span className="text-sm text-fg-secondary">{phone ? "Your contacts on NEON BANK show when you send or request money." : "Not linked. Link it to see which of your contacts use NEON BANK."}</span>
         </CardContent>
-        {/* The card's one action is a button under its text (the small tonal one read as a tag).
-            Primary while nothing is linked, secondary once it is (as an asked block, redone); both the same three
-            screens as inside Send. */}
+        {/* Primary while nothing is linked, secondary once it is; both the same three screens as inside Send. */}
         {open && (
           <CardContent>
             {phone ? <Button block variant="secondary" onClick={onLinkPhone}>Change Phone</Button> : <Button block onClick={onLinkPhone}>Link Phone</Button>}

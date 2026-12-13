@@ -4,7 +4,7 @@
  * Home). Filters as other banks have them: All · Money In · Money Out · Card. It loads through the prototype's
  * server: skeleton rows, an error with Try Again, the list, nothing yet, or nothing for this filter.
  */
-import { useCallback, useEffect, useState } from "react"
+import { useState } from "react"
 import type { Account, Transaction } from "@neon/case"
 import { Button } from "@neon/ui/components/button"
 import { Card, CardContent } from "@neon/ui/components/card"
@@ -13,7 +13,7 @@ import { Segmented } from "@neon/ui/components/segmented"
 import { Skeleton } from "@neon/ui/components/skeleton"
 import { TransactionList } from "@/bank/transactions"
 import { byDay } from "@/bank/words"
-import { useRespond } from "@/prototype"
+import { useLoad } from "@/prototype"
 import { Screen } from "@/screen"
 
 type Filter = "all" | "in" | "out" | "card"
@@ -31,21 +31,8 @@ const PASSES: Record<Filter, (t: Transaction) => boolean> = {
 }
 
 export function History({ account, hidden, onBack, onOpen, onAddMoney }: { account: Account; hidden: boolean; onBack: () => void; onOpen: (t: Transaction) => void; onAddMoney: () => void }) {
-  const respond = useRespond()
-  const [state, setState] = useState<"loading" | "error" | "ready">("loading")
+  const { state, again } = useLoad()
   const [filter, setFilter] = useState<Filter>("all")
-  const load = useCallback(async () => {
-    setState("loading")
-    const answer = await respond()
-    setState(answer === "success" ? "ready" : "error")
-  }, [respond])
-  // Once, as the screen opens; Try Again asks again. The switch changes the next answer only.
-  useEffect(() => {
-    let gone = false
-    void respond().then((answer) => { if (!gone) setState(answer === "success" ? "ready" : "error") })
-    return () => { gone = true }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
   const shown = account.ledger.filter(PASSES[filter])
 
   return (
@@ -65,7 +52,7 @@ export function History({ account, hidden, onBack, onOpen, onAddMoney }: { accou
         </div>
       )}
       {state === "error" && (
-        <EmptyState tone="error" role="alert" title="Your history did not load" actions={<Button variant="secondary" onClick={load}>Try Again</Button>}>
+        <EmptyState tone="error" role="alert" title="Your history did not load" actions={<Button variant="secondary" onClick={again}>Try Again</Button>}>
           Your money is safe; only the list could not be shown.
         </EmptyState>
       )}

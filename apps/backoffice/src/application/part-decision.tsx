@@ -16,7 +16,7 @@ import { Input } from "@neon/ui/components/input"
 import { RadioList } from "@neon/ui/components/radio"
 import { Select } from "@neon/ui/components/select"
 import { StatusMark } from "@neon/ui/components/status-mark"
-import { useCase } from "./parts.tsx"
+import { useCase } from "./case.tsx"
 import { canConfirm, confirmOutcome, needsNote, pickReasons, problemParts, reasonsFor, sendsBack, type Answer, type Answers } from "./review.ts"
 
 const CHOICES = [
@@ -41,7 +41,7 @@ export function PartDecision({ part, answers, onChange, onConfirm, sending = fal
   const { choice, confirmed } = answer
   const title = optionLabel(PARTS, part)
   const verifies = !confirmed && confirmOutcome(answers, part, clock(), operator, problems) !== null
-  // A Reject the client can fix is not a rejection: the card says what will happen (the review, point 2).
+  // A Reject the client can fix is not a rejection: the card says what will happen.
   const approved = choice === "approve"
   const mark = approved ? (answer.earlier ? "Approved earlier" : "Approved") : sendsBack(answer) ? "To send again" : "Rejected"
 

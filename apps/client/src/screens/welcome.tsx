@@ -1,5 +1,5 @@
 /*
- * 1.1 Welcome (mockup 1.1.1), measured from the mockup: «Welcome to» 20 semibold, the wordmark (the
+ * Welcome: «Welcome to» 20 semibold, the wordmark (the
  * mockup's own vectors: the glowing ring for the O, the lime N), the tagline 14 semibold, two actions at the bottom.
  * Mine: «Create Account» instead of «Register now» (says what happens), Title Case on the buttons, the tagline fixed
  * («in your hands»).

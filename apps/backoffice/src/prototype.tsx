@@ -1,14 +1,10 @@
 /*
- * The prototype's switches, kept for the tab (sessionStorage), so a reload keeps them:
- *   - «States»: the state of the open screen, at once (rules, section 5: states are switches): Ready; Loading, the
- *     skeleton for as long as it is chosen; Error, the screen did not load, with Try Again. One error: for the one who
- *     looks, «an error» and «no answer» of a page are the same screen.
- *   - Sending a decision answers Success. Its Error and No response (the alert in the bar, Try Again) have no
- *     switch: a second one was noise for someone who looks for the first time. The browser
- *     checks reach them through `nb-backoffice-response` in sessionStorage.
- *   - «Data»: what the server holds: the 12 examples, 120 with a generated crowd, or none (the empty queue).
- * In the demo the store holds the applications instead: «Data» is gone, the store is what there is.
- * The client has a server switch of its own in its `prototype.tsx`, for its own requests.
+ * What stands in for the bank's server: the applications and accounts it holds, how it answers, what time it is.
+ *   - Alone, the back-office holds invented data: the 12 examples, 120 with a generated crowd, or none (the empty
+ *     queue). The strip on top chooses; the choice is kept for the tab, so a reload keeps it.
+ *   - In the demo the store holds the applications, and there is nothing to choose.
+ *   - A screen loads and a decision goes through. How they look when the server fails has no switch: to someone who
+ *     looks for the first time it is noise. The browser checks reach it through sessionStorage (`LOAD`, `ANSWER`).
  */
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react"
 import { CROWD, EXAMPLES, EXAMPLES_NOW } from "@neon/case/examples"
@@ -16,91 +12,74 @@ import { accountsFor } from "@neon/case/bank-examples"
 import { createStore, type Application, type Moment, type Store } from "@neon/case"
 import { Button } from "@neon/ui/components/button"
 
-export type Response = "success" | "error" | "no-response"
-export const RESPONSES: [Response, string][] = [
-  ["success", "Success"],
-  ["error", "Error"],
-  ["no-response", "No response"],
-]
+const DATA = "nb-backoffice-data"
+const LOAD = "nb-backoffice-load"
+const ANSWER = "nb-backoffice-response"
 
-export type ScreenState = "ready" | "loading" | "error"
-export const SCREEN_STATES: [ScreenState, string][] = [
-  ["ready", "Ready"],
-  ["loading", "Loading"],
-  ["error", "Error"],
-]
+const ANSWERS = ["success", "error", "no-response"] as const
+export type Response = (typeof ANSWERS)[number]
+const LOADS = ["ready", "loading", "error"] as const
+export type Load = (typeof LOADS)[number]
 
-export type DataSet = "typical" | "many" | "none"
-export const DATA_SETS: [DataSet, string][] = [
-  ["typical", "Typical"],
-  ["many", "Many"],
-  ["none", "None"],
-]
+const DATA_SETS = ["typical", "many", "none"] as const
+type DataSet = (typeof DATA_SETS)[number]
+const DATA_LABEL: Record<DataSet, string> = { typical: "Typical", many: "Many", none: "None" }
 const HELD: Record<DataSet, Application[]> = { typical: EXAMPLES, many: [...EXAMPLES, ...CROWD], none: [] }
 
 export const NO_CONNECTION = "We could not reach NEON BANK. Check your connection and try again."
 
-function stored<T extends string>(key: string, values: [T, string][]): T {
+/** The kept choice, or the first one. */
+function stored<T extends string>(key: string, values: readonly T[]): T {
   try {
     const value = sessionStorage.getItem(key)
-    return values.some(([v]) => v === value) ? (value as T) : values[0]![0]
+    return values.find((v) => v === value) ?? values[0]!
   } catch {
-    return values[0]![0]
-  }
-}
-function keep(key: string, value: string) {
-  try {
-    sessionStorage.setItem(key, value)
-  } catch {
-    // Private window or blocked storage: the switch still works for this page.
+    return values[0]!
   }
 }
 
-type Prototype = {
-  screen: ScreenState
-  setScreen: (s: ScreenState) => void
+type Server = {
   data: DataSet
-  setData: (d: DataSet) => void
+  setData: (data: DataSet) => void
   store?: Store
   /** Where the accounts are: the demo's store, or, alone, one of the back-office's own over the examples. */
   accounts: Store
 }
 // Alone, the verified examples' accounts, built by the model at the scene's moment, in a store of the page's own.
 const ALONE = createStore([], accountsFor(EXAMPLES, EXAMPLES_NOW))
-const PrototypeContext = createContext<Prototype>({ screen: "ready", setScreen: () => {}, data: "typical", setData: () => {}, accounts: ALONE })
+const ServerContext = createContext<Server>({ data: "typical", setData: () => {}, accounts: ALONE })
+
+export function ServerProvider({ store, children }: { store?: Store; children: ReactNode }) {
+  const [data, setChosen] = useState(() => stored(DATA, DATA_SETS))
+  function setData(next: DataSet) {
+    setChosen(next)
+    try {
+      sessionStorage.setItem(DATA, next)
+    } catch {
+      // A private window or blocked storage: the choice still works for this page.
+    }
+  }
+  return <ServerContext value={{ data, setData, store, accounts: store ?? ALONE }}>{children}</ServerContext>
+}
 
 const never = () => () => {}
 const none = () => undefined
 
-export function ResponseProvider({ store, children }: { store?: Store; children: ReactNode }) {
-  const [screen, setS] = useState(() => stored("nb-backoffice-screen", SCREEN_STATES))
-  const [data, setD] = useState(() => stored("nb-backoffice-data", DATA_SETS))
-  const value: Prototype = {
-    screen,
-    setScreen: (s) => (setS(s), keep("nb-backoffice-screen", s)),
-    data,
-    setData: (d) => (setD(d), keep("nb-backoffice-data", d)),
-    store,
-    accounts: store ?? ALONE,
-  }
-  return <PrototypeContext value={value}>{children}</PrototypeContext>
-}
-
-/** What the server holds now. */
+/** The applications the server holds now. */
 export function useHeld() {
-  const { data, store } = useContext(PrototypeContext)
+  const { data, store } = useContext(ServerContext)
   const live = useSyncExternalStore(store?.subscribe ?? never, store?.all ?? none)
   return live ?? HELD[data]
 }
 
 /** The clients' accounts, kept current, and the store their decisions go to. */
 export function useAccounts() {
-  const { accounts } = useContext(PrototypeContext)
+  const { accounts } = useContext(ServerContext)
   return { accounts: useSyncExternalStore(accounts.subscribe, accounts.accounts), apply: accounts.applyAccount }
 }
 
 /** The demo's store, or none when the back-office runs alone. */
-export const useStore = () => useContext(PrototypeContext).store
+export const useStore = () => useContext(ServerContext).store
 
 /*
  * Time. Alone, the examples are a scene frozen at EXAMPLES_NOW: findings and waiting are judged then, and a decision
@@ -115,24 +94,19 @@ export function useTime(): { now: Moment; clock: () => Moment } {
   return useStore() ? { now: realClock(), clock: realClock } : { now: EXAMPLES_NOW, clock: exampleClock }
 }
 
-/**
- * A screen's load, as the «Screen» switch says, at once when it changes: Ready after a short skeleton, Loading for
- * as long as it is chosen, Error. `again` asks once more (Try Again); `key` changes ask again too (another data set).
- */
-export function useScreenLoad(key: unknown = null): { state: "loading" | "ready" | "error"; again: () => void } {
-  const { screen } = useContext(PrototypeContext)
+/** A screen's load: a short skeleton, then the screen or an error. `again` asks once more; a new `key` does too. */
+export function useScreenLoad(key: unknown = null): { state: Load; again: () => void } {
   const [attempt, setAttempt] = useState(0)
-  const [state, setState] = useState<"loading" | "ready" | "error">("loading")
+  const [state, setState] = useState<Load>("loading")
   useEffect(() => {
     setState("loading")
-    if (screen === "loading") return
-    const t = setTimeout(() => setState(screen), 400)
+    const t = setTimeout(() => setState(stored(LOAD, LOADS)), 400)
     return () => clearTimeout(t)
-  }, [screen, attempt, key])
+  }, [attempt, key])
   return { state, again: () => setAttempt((n) => n + 1) }
 }
 
-/** Sending a decision: resolves with the switch's answer after a network-like delay, if the screen is still there. */
+/** Sending a decision: resolves with the server's answer after a network-like delay, if the screen is still there. */
 export function useRespond() {
   const onScreen = useRef(false)
   useEffect(() => {
@@ -143,36 +117,27 @@ export function useRespond() {
   }, [])
   return useCallback(() => {
     // Read when pressed, so a check can change it between two presses without a reload.
-    const response = stored("nb-backoffice-response", RESPONSES)
-    return new Promise<Response>((resolve) => setTimeout(() => onScreen.current && resolve(response), response === "no-response" ? 2500 : 900))
+    const answer = stored(ANSWER, ANSWERS)
+    return new Promise<Response>((resolve) => setTimeout(() => onScreen.current && resolve(answer), answer === "no-response" ? 2500 : 900))
   }, [])
 }
 
-function Switch<T extends string>({ id, label, values, value, onChange }: { id: string; label: string; values: [T, string][]; value: T; onChange: (v: T) => void }) {
-  return (
-    <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span id={id} className="text-xs text-fg-secondary">
-        {label}
-      </span>
-      <span role="group" aria-labelledby={id} className="flex flex-wrap gap-1">
-        {values.map(([v, text]) => (
-          <Button key={v} variant={v === value ? "primary" : "ghost"} aria-pressed={v === value} onClick={() => onChange(v)}>
-            {text}
-          </Button>
-        ))}
-      </span>
-    </span>
-  )
-}
-
-/** A thin strip above the product, in S: it is the prototype's, not the operator's. */
+/** A thin strip above the product, in S: it is the prototype's, not the operator's. Only where there is a choice. */
 export function PrototypeStrip() {
-  const { screen, setScreen, data, setData, store } = useContext(PrototypeContext)
+  const { data, setData, store } = useContext(ServerContext)
+  if (store) return null
   return (
-    // `data-backoffice-top`: where the back-office begins, for a new page to open there (navigation.ts).
-    <aside aria-label="Prototype" data-backoffice-top data-density="s" className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-line-subtle bg-surface-panel px-(--nb-page-px) py-1.5">
-      <Switch id="screen-state" label="States" values={SCREEN_STATES} value={screen} onChange={setScreen} />
-      {!store && <Switch id="server-data" label="Data" values={DATA_SETS} value={data} onChange={setData} />}
+    <aside aria-label="Prototype" data-density="s" className="flex flex-wrap items-center gap-x-5 gap-y-1 border-b border-line-subtle bg-surface-panel px-(--nb-page-px) py-1.5">
+      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span id="server-data" className="text-xs text-fg-secondary">Data</span>
+        <span role="group" aria-labelledby="server-data" className="flex flex-wrap gap-1">
+          {DATA_SETS.map((set) => (
+            <Button key={set} variant={set === data ? "primary" : "ghost"} aria-pressed={set === data} onClick={() => setData(set)}>
+              {DATA_LABEL[set]}
+            </Button>
+          ))}
+        </span>
+      </span>
       <span className="text-xs text-fg-secondary lg:ml-auto">A made-up bank for a portfolio, synthetic data</span>
     </aside>
   )

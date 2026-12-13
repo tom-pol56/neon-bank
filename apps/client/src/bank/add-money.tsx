@@ -1,7 +1,7 @@
 /*
  * Add Money: how a new account is really topped up, by a bank transfer from the client's own account
  * at another bank. The screen gives this account's details to copy, and says it is waiting.
- * The prototype's convention, said in the decision: the transfer arrives by itself a few seconds after the details
+ * The prototype's convention: the transfer arrives by itself a few seconds after the details
  * are shown ($500.00 from «Example Bank»), so whoever clicks through never meets a dead end; Fill This Screen makes
  * it arrive at once. It arrives through the model, once per visit: the id is made when the screen opens.
  * The details load through the prototype's server: a skeleton, an error with Try Again, or the details.
@@ -15,10 +15,10 @@ import { EmptyState } from "@neon/ui/components/empty-state"
 import { Skeleton } from "@neon/ui/components/skeleton"
 import { Spinner } from "@neon/ui/components/spinner"
 import { AccountDetails } from "@/bank/account-details"
-import { useAutofill, useRespond } from "@/prototype"
+import { newPaymentId } from "@/ids"
+import { useAutofill, useLoad } from "@/prototype"
 import { Screen } from "@/screen"
 
-const newId = () => `T-${crypto.randomUUID().slice(0, 8).toUpperCase()}`
 export function AddMoney({ account, holder, onBack, onAdded, onDone }: {
   account: Account
   /** The client's full name, as another bank asks for it. */
@@ -27,32 +27,19 @@ export function AddMoney({ account, holder, onBack, onAdded, onDone }: {
   onAdded: (account: Account) => void
   onDone: () => void
 }) {
-  const respond = useRespond()
-  const [state, setState] = useState<"loading" | "error" | "ready">("loading")
+  const { state, again } = useLoad()
   const [arrived, setArrived] = useState<{ amount: number; balance: number } | null>(null)
-  const id = useRef(newId())
+  const [id] = useState(newPaymentId)
   const latest = useRef(account)
   useEffect(() => { latest.current = account })
 
-  const load = useCallback(async () => {
-    setState("loading")
-    setState((await respond()) === "success" ? "ready" : "error")
-  }, [respond])
-  // Once, as the screen opens; Try Again asks again (the switch changes the next answer only).
-  useEffect(() => {
-    let gone = false
-    void respond().then((answer) => { if (!gone) setState(answer === "success" ? "ready" : "error") })
-    return () => { gone = true }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
   const arrive = useCallback(() => {
-    const result = move(latest.current, { type: "top-up", id: id.current, at: new Date().toISOString(), amount: PROTOTYPE_TRANSFER.amount })
+    const result = move(latest.current, { type: "top-up", id, at: new Date().toISOString(), amount: PROTOTYPE_TRANSFER.amount })
     // A refusal here can only be «duplicate»: it already arrived on this visit.
     if (!result.ok) return
     onAdded(result.account)
     setArrived({ amount: PROTOTYPE_TRANSFER.amount, balance: balance(result.account) })
-  }, [onAdded])
+  }, [id, onAdded])
   useEffect(() => {
     if (state !== "ready" || arrived) return
     const t = setTimeout(arrive, PROTOTYPE_TRANSFER.seconds * 1000)
@@ -78,7 +65,7 @@ export function AddMoney({ account, holder, onBack, onAdded, onDone }: {
         </div>
       )}
       {state === "error" && (
-        <EmptyState tone="error" role="alert" title="Your account details did not load" actions={<Button variant="secondary" onClick={load}>Try Again</Button>}>
+        <EmptyState tone="error" role="alert" title="Your account details did not load" actions={<Button variant="secondary" onClick={again}>Try Again</Button>}>
           Nothing has changed on your account.
         </EmptyState>
       )}

@@ -1,5 +1,8 @@
 /* Words and formats of the application screen. */
-import { appealWaiting, docTitle, formatDay, type Application, type Block, type Moment, type Status } from "@neon/case"
+import {
+  appealWaiting, clientReads, docTitle, formatDay, optionLabel, REJECT_PRESETS, REQUEST_PRESETS,
+  type Application, type Block, type HistoryEntry, type Moment, type Status,
+} from "@neon/case"
 import type { Look, SpecimenDocument } from "@neon/ui/components/specimen"
 import type { Finding } from "./checks.ts"
 
@@ -11,14 +14,18 @@ export const BLOCK_TITLE: Record<Block, string> = {
   background: "Background and Risk",
 }
 
-/** The operator's questions, in the order they ask them. */
-export const REVIEW: { block: Block; question: string }[] = [
-  { block: "document", question: "Is the document genuine, readable and in date?" },
-  { block: "face", question: "Is it the same person?" },
-  { block: "personal", question: "Do the details agree with the document?" },
-  { block: "address", question: "Does the address agree with its proof?" },
-  { block: "background", question: "Is there a risk to look into?" },
-]
+export const blockList = (blocks: Block[]) => blocks.map((b) => BLOCK_TITLE[b]).join(", ")
+
+/** A request or a rejection in words: why, what the client reads, what stays inside. Other events have none. */
+export function reasonRows(entry: HistoryEntry): [label: string, value: string][] {
+  if (entry.type !== "request-info" && entry.type !== "reject") return []
+  const rejected = entry.type === "reject"
+  const why = rejected ? optionLabel(REJECT_PRESETS, entry.reason.preset) : entry.reasons.map((r) => optionLabel(REQUEST_PRESETS, r.preset)).join("; ")
+  const texts = rejected ? clientReads({ reject: entry.reason.preset }) : clientReads({ request: entry.reasons.map((r) => r.preset) })
+  const notes = (rejected ? [entry.reason] : entry.reasons).map((r) => r.note.trim()).filter(Boolean).join(" ")
+  const rows: [string, string][] = [["Reason", why], ["The client reads", texts.join(" ")]]
+  return notes ? [...rows, ["Internal note", notes]] : rows
+}
 
 /** The status as the back-office shows it: a rejection with the client's request waiting reads as such. */
 export const statusOf = (a: Application) => (appealWaiting(a) ? { label: "Asks for review", tone: "warning" as const } : STATUS[a.status])
@@ -51,11 +58,8 @@ export function duration(from: Moment, to: Moment) {
 
 export const formatMoment = (at: Moment) => `${formatDay(at.slice(0, 10))}, ${at.slice(11, 16)} UTC`
 
-export function formatBytes(bytes: number) {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`
-  return `${(bytes / 1024 / 1024).toFixed(1)} MB`
-}
+/** A file's size as people say it: never less than 1 KB. */
+export const formatBytes = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`)
 
 /* ---------- what the specimen pictures need ---------- */
 

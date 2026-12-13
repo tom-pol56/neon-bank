@@ -1,13 +1,12 @@
 /*
- * Check Your Details — mine (UX audit): everything given, in blocks, each with Edit, before sending;
- * «the information I have provided is true» (mockup 2.11.1) is confirmed here, once, over all of it.
- * In Review — mockup 2.15.1 «Nice job! Personal data submitted», drawn as the success screen, with what happens next
- * as three steps (UX audit: the mockups give no status after submitting).
- * Home moved to the bank (bank/home.tsx); the application's status stands there until it is verified.
+ * Check Your Details: everything given, in blocks, each with Edit, before sending; «the information I have provided is
+ * true» is confirmed here, once, over all of it.
+ * In Review: the success screen, with what happens next as three steps.
+ * The application's status then stands on Home (bank/home.tsx) until it is verified.
  * Send Again is this same screen with only the asked blocks to redo: each says «Asked again» until it is redone,
  * and the button waits for all of them.
  */
-import { useRef, useState } from "react"
+import { useState } from "react"
 import { countryName, docTitle, FUNDS, GENDERS, optionLabel, type Block as Part } from "@neon/case"
 import { Badge } from "@neon/ui/components/badge"
 import { Button } from "@neon/ui/components/button"
@@ -17,7 +16,7 @@ import { DetailList, type Detail } from "@neon/ui/components/detail-list"
 import { Field, FieldError, FieldLabel } from "@neon/ui/components/field"
 import { StatusMark } from "@neon/ui/components/status-mark"
 import type { Kyc } from "@/kyc/state"
-import { NO_CONNECTION, useAutofill, useRespond } from "@/prototype"
+import { useAutofill, useSending } from "@/prototype"
 import { Screen } from "@/screen"
 import { SuccessScreen } from "@/success"
 
@@ -83,26 +82,14 @@ export function Summary({ kyc, onBack, onEditDocument, onEditFace, onEditPersona
   const identityEdits: [string, () => void][] | undefined = asked
     ? [...(asked.includes("document") ? [["Rescan", onEditDocument] as [string, () => void]] : []), ...(asked.includes("face") && onEditFace ? [["Redo Face Check", onEditFace] as [string, () => void]] : [])]
     : undefined
-  const respond = useRespond()
+  const { sending, error, ask: askBank } = useSending({ error: "We could not send your details. Nothing is lost: try again in a minute." })
   // When it was confirmed; null while it is not.
   const [sure, setSure] = useState<string | null>(null)
-  const [sending, setSending] = useState(false)
-  // The disabled button alone lets a second press through until React draws it: that made two applications.
-  const waiting = useRef(false)
-  const [error, setError] = useState("")
   useAutofill(() => setSure(new Date().toISOString()))
   const d = kyc.document!, p = kyc.personal!, b = kyc.background!, a = kyc.address!
 
   async function submit() {
-    if (!sure || waiting.current) return
-    waiting.current = true
-    setSending(true)
-    setError("")
-    const answer = await respond()
-    waiting.current = false
-    setSending(false)
-    if (answer === "success") onSubmitted(sure)
-    else setError(answer === "error" ? "We could not send your details. Nothing is lost: try again in a minute." : NO_CONNECTION)
+    if (sure && (await askBank())) onSubmitted(sure)
   }
 
   return (
@@ -168,8 +155,8 @@ export function Summary({ kyc, onBack, onEditDocument, onEditFace, onEditPersona
 }
 
 type Mark = "done" | "failed" | "working" | "pending"
-/** Where the application stands, as the client reads it on this screen («the steps must
- *  change when the back-office decides»). The status comes from the store; it changes while the screen is open. */
+/** Where the application stands, as the client reads it on this screen. The status comes from the store: when the
+ *  back-office decides, the steps change while the screen is open. */
 export type Verdict = { status: "in-review" | "verified" | "need-info" | "rejected"; asked: Part[] }
 
 function after(v: Verdict): { title: string; message: string; note: string; steps: [string, Mark][] } {

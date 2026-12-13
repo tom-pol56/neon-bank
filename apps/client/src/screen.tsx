@@ -18,12 +18,12 @@ export function Screen({ onBack, lead, tight = false, aside, title, barTitle, le
   onBack?: () => void
   /** What stands at the left of the top bar instead of Back: the greeting on the bank's Home. */
   lead?: ReactNode
-  /** 12 px under the bar instead of 32: Home, where the card follows the greeting (3.1.1). */
+  /** 12 px under the bar instead of 32: Home, where the card follows the greeting. */
   tight?: boolean
   /** Action at the right of the top bar, e.g. «Skip». */
   aside?: ReactNode
   title?: string
-  /** The title small and centred in the top bar, as the mockups' P2P screens draw it (3.6, 3.7). */
+  /** The title small and centred in the top bar: the screens of sending money. */
   barTitle?: string
   lede?: ReactNode
   children?: ReactNode

@@ -1,5 +1,5 @@
 /*
- * BankCard — ours, not a shadcn file: the mockups' white card on Home (3.1.1), 342 × 176 at 390,
+ * BankCard — ours, not a shadcn file: the mockups' white card on Home, 342 × 176 at 390,
  * 24 px inside, the radius of every block (the mockups draw 8). The issuer at the top left, the chip at the right, two pale shapes behind; the number,
  * «Balance», the balance and the expiry. The card network's logo of the mockups (VISA) is a real brand: the bank's
  * name stands there instead.

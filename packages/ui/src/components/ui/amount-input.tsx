@@ -1,7 +1,7 @@
 /*
- * AmountInput — ours, not a shadcn file: the large amount of the mockups' Send To (3.7.1–3.7.2),
+ * AmountInput — ours, not a shadcn file: the large amount of the mockups' Send To,
  * 48 px semibold, centred, the dollar sign before it. Lime while typed (the mockups' «$|»), white once left, red
- * with the reason under it when wrong (3.7.1 error). The phone's own number pad comes from `inputmode="decimal"`;
+ * with the reason under it when wrong. The phone's own number pad comes from `inputmode="decimal"`;
  * it is not drawn. The field grows with its text: an invisible copy of the value sets its width.
  * The label is for screen readers; the screen's title says what the amount is for.
  */

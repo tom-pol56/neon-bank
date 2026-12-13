@@ -1,5 +1,5 @@
 /*
- * ActionTile — ours, not a shadcn file: the mockups' round actions on Home (3.1.1), a 40 px circle
+ * ActionTile — ours, not a shadcn file: the mockups' round actions on Home, a 40 px circle
  * on one of the four gradients of the colours page, a 24 px dark icon, the label under it. The whole tile is the
  * button (a 64 px wide target, not the circle alone). Disabled: the circle turns the one disabled grey with a grey
  * icon, never a faded gradient (rules 3); why it is disabled is said next to the row, by the screen.

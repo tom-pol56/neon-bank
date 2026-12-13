@@ -78,11 +78,11 @@ Until it is built, these hold by review. Not caught even then: a look-alike comp
 
 ## 5. Prototype states without copies
 
-- **A screen's states are switches, not copies.** The prototype controls in each app hold a few global switches, the same on every screen, so their number does not grow with screens:
-  - **States**: Ready · Loading · Error (what happened on opening);
-  - **the server's answer**: Success · Error · No response (how the next action ends);
-  - **Data**: Typical · Many · None (in the back-office: twelve examples, 120 generated, an empty queue).
-  A switch that changes nothing visible is not added.
+- **A screen's states are switches, not copies,** global and the same on every screen, so their number does not grow with screens:
+  - **how a screen loads**: ready, loading, error;
+  - **the server's answer**: success, error, no response (how the next action ends);
+  - **data**: typical, many, none (in the back-office: twelve examples, 120 generated, an empty queue).
+- **Not every switch is shown.** Someone who opens the demo for the first time looks at the product, and a row of states there is noise: the demo shows none of them. The back-office alone shows Data, the client alone the server's answer; the rest the browser checks set for the tab (`nb-backoffice-load`, `nb-backoffice-response` in sessionStorage).
 - The flow inside a screen is clicked, as in the product; Fill This Screen, Auto-fill and Jump to skip what is not being looked at.
 - The browser checks (5a) open these states and save pictures of them to look through before publishing.
 - Iteration loop: build → a picture of the part you changed. The full run (minutes) only before a release, so it does not slow every change.

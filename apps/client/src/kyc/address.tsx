@@ -1,9 +1,9 @@
 /*
- * Current Residence Address (mockups 2.13.1–2.13.4).
+ * Current Residence Address.
  * From the mockups: «Please use only Latin characters», address line 1 and 2, town, region, postcode, a «Utility
  * bill» attachment with a plus, «Done».
  * Mine: line 2 and region are optional and say so; the country comes from Background Information and can be
- * changed; the attachment says which documents count, how recent, and which files (UX audit); errors name the field.
+ * changed; the attachment says which documents count, how recent, and which files; errors name the field.
  */
 import { useState } from "react"
 import { COUNTRY_ITEMS } from "@neon/case"

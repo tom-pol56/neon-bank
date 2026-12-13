@@ -1,11 +1,7 @@
 /*
- * 1.2 Create account (mockups 1.2.1–1.2.4 «Password creation»).
- * From the mockup: email and password fields with lime icons, the strength bar, the three password rules with lime
- * marks, one primary action at the bottom.
- * Mine (UX audit): the consents — Terms of Use and Privacy Policy required, unticked; marketing optional, unticked —
- * instead of two footer links; real error texts; the server's «email taken» answer; the title says what the screen
- * does («Create Your Account», not «Password creation»).
- * Look measured from the mockup: the mockups' icons, 8 px strength bar, rules 16 px with 16 px marks.
+ * Create account: the email, a password with its strength and its three rules marked as they are met, and two consents.
+ * The consents are asked, not assumed: Terms of Use and Privacy Policy required and unticked, marketing optional and
+ * unticked. The server may answer that the email is taken.
  */
 import { useState } from "react"
 import { Button } from "@neon/ui/components/button"
@@ -16,10 +12,10 @@ import { Input } from "@neon/ui/components/input"
 import { Progress } from "@neon/ui/components/progress"
 import { StatusMark } from "@neon/ui/components/status-mark"
 import { TEST_LOGIN } from "@/kyc/fixtures"
-import { NO_CONNECTION, useAutofill, useRespond } from "@/prototype"
+import { useAutofill, useSending } from "@/prototype"
 import { Screen } from "@/screen"
+import { isEmail } from "@/screens/email"
 
-const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
 const RULES: [string, (p: string) => boolean][] = [
   ["8 characters minimum", (p) => p.length >= 8],
   ["A number", (p) => /\d/.test(p)],
@@ -27,14 +23,12 @@ const RULES: [string, (p: string) => boolean][] = [
 ]
 
 export function CreateAccount({ onBack, onCreated }: { onBack: () => void; onCreated: (email: string) => void }) {
-  const respond = useRespond()
+  const { sending, error: serverError, setError: setServerError, ask } = useSending({ error: "An account with this email already exists. Log in or use another email." })
   const [email, setEmail] = useState("")
   const [emailTouched, setEmailTouched] = useState(false)
   const [password, setPassword] = useState("")
   const [terms, setTerms] = useState(false)
   const [news, setNews] = useState(false)
-  const [sending, setSending] = useState(false)
-  const [serverError, setServerError] = useState("")
 
   useAutofill(() => {
     setEmail(TEST_LOGIN.email)
@@ -48,12 +42,7 @@ export function CreateAccount({ onBack, onCreated }: { onBack: () => void; onCre
   const ready = isEmail(email) && met === RULES.length && terms
 
   async function submit() {
-    setSending(true)
-    setServerError("")
-    const answer = await respond()
-    setSending(false)
-    if (answer === "success") onCreated(email)
-    else setServerError(answer === "error" ? "An account with this email already exists. Log in or use another email." : NO_CONNECTION)
+    if (await ask()) onCreated(email)
   }
 
   return (

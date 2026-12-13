@@ -1,8 +1,7 @@
 /*
- * Viewer — pictures shown large, one at a time, over the page (every file can be enlarged,
- * several in one block are paged). Ours, on Base UI Dialog: focus is trapped while open and returns to the
+ * Viewer — pictures shown large, one at a time, over the page; several in one block are paged. Ours, on Base UI Dialog: focus is trapped while open and returns to the
  * thumbnail; Escape closes; ← and → page, as the buttons at the sides; «2 of 6» says where you are.
- * Zoom (+ and −, keys + − 0) in steps of ZOOMS and a quarter turn (key r), the review: a photographed
+ * Zoom (+ and −, keys + − 0) in steps of ZOOMS and a quarter turn (key r): a photographed
  * document lies sideways and its small print needs a closer look. Both start afresh on every picture.
  * A picture fills the frame and keeps its proportions (an svg's viewBox letterboxes itself). The frame is measured,
  * so the zoomed picture can be scrolled: a spacer as large as the zoomed frame, the picture centred on it, turned.

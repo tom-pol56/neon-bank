@@ -6,7 +6,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react"
 import type { Action, Part } from "@neon/case"
-import { useCase } from "./parts.tsx"
+import { useCase } from "./case.tsx"
 import { confirmOutcome, problemParts, sendable, startingAnswers, type Answer } from "./review.ts"
 import { useRespond, type Response } from "../prototype.tsx"
 

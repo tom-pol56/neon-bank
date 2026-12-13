@@ -1,10 +1,8 @@
 /*
- * 1.3 Log in (mockups 1.3.1–1.3.3 «Welcome back!»).
- * From the mockup: email and password with the lime icons, «Forgot password?» as a lime text action above the
- * buttons, «Log in» and a Face ID button with an edge.
- * Mine: Title Case on the actions; a wrong pair says so without telling which half was wrong (account enumeration);
- * Face ID is simulated by the prototype switch (a web page has no Face ID; a real build would use a passkey);
- * «Forgot password?» says it is not part of this prototype instead of doing nothing.
+ * Log in: email and password, or Face ID.
+ * A wrong pair says so without telling which half was wrong, or it would tell who has an account. Face ID is simulated:
+ * a web page has none, a real build would use a passkey. «Forgot Password?» says it is not part of this prototype
+ * instead of doing nothing.
  */
 import { useState } from "react"
 import { Button } from "@neon/ui/components/button"
@@ -14,8 +12,7 @@ import { FaceIdIcon, KeyIcon, MailIcon } from "@neon/ui/components/icons"
 import { TEST_LOGIN } from "@/kyc/fixtures"
 import { NO_CONNECTION, useAutofill, useRespond } from "@/prototype"
 import { Screen } from "@/screen"
-
-const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)
+import { isEmail } from "@/screens/email"
 
 const WRONG_PAIR = "Wrong email or password"
 

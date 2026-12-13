@@ -1,5 +1,5 @@
 /*
- * CodeInput — a one-time code in separate cells (screens 1.4.1–1.4.4 of the mockups), on Base UI OTP Field.
+ * CodeInput — a one-time code in separate cells, on Base UI OTP Field.
  * Ours, composed from the library part (shadcn/ui has no Base UI version of it):
  *   - cells are fields: the field's fill, radius, height (field-h) and edges by state, in the same order
  *     as a field (index.css): rest → filled (lime in dark, as in the mockups) → active → error;

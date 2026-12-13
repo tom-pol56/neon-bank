@@ -1,6 +1,6 @@
 /*
- * Thumbnail — a small picture that opens the Viewer when pressed (it used to grow in place, which
- * moved the card and could not page). Ours, on Base UI Button: one tab stop, the label names the picture.
+ * Thumbnail — a small picture that opens the Viewer when pressed: growing in place would move the card
+ * and could not page. Ours, on Base UI Button: one tab stop, the label names the picture.
  */
 import type { ReactNode } from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"

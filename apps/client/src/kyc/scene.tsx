@@ -1,6 +1,6 @@
 /*
  * What the scanner sees: the mockup's photo (table, cherries, envelope) with our specimen card in the place of the
- * template, and the focusing of the mockup's prototype, read from its interactions (2.4.1 outline → done):
+ * template, and the focusing of the mockup's prototype, read from its interactions:
  *   0.8 s out of the frame → 1.6 s ease-out into it, the frame turns lime → 1.6 s «Analyzing…» → the photo takes itself.
  * The geometry is the mockup's: a 390 × 844 stage, the frame 342 × 226 at 24, 308; the photo 693 wide, then 457.
  * It lives in scanner.css, because it is a picture, not layout.

@@ -1,5 +1,5 @@
 /*
- * Select — Base UI Select, drawn as a NEON BANK field (the mockups' `txt_input` dropdown, screens 2.10.x, 2.11.1).
+ * Select — Base UI Select, drawn as a NEON BANK field (the mockups' `txt_input` dropdown).
  * Ours, not a shadcn file:
  *   - the trigger is a field: same height, fill, radius and edges by state as Input (rest → valid → open → error, in
  *     index.css); a chevron at the end turns over while the list is open;

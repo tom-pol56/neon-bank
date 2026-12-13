@@ -3,10 +3,8 @@
  * here and nowhere else. A missing part throws: an incomplete application must never look like a sent one.
  */
 import { codeFrom, COUNTRIES, createApplication, dayFromTyped, faceFrames, FUNDS, GENDERS, readSpecimenProof, type Application } from "@neon/case"
+import { newApplicationId } from "@/ids"
 import type { Kyc } from "@/kyc/state"
-
-// Not randomUUID: it is missing over plain http, where the app is tried on a phone in the local network.
-const newId = () => `NB-${crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8, "0").toUpperCase()}`
 
 export function toApplication(kyc: Kyc, email: string, confirmedAt: string): Application {
   const { document, faceConsentAt, faceCheckedAt, personal: p, background: b, address: a } = kyc
@@ -16,7 +14,7 @@ export function toApplication(kyc: Kyc, email: string, confirmedAt: string): App
   const now = new Date().toISOString()
   return createApplication(
     {
-      id: newId(),
+      id: newApplicationId(),
       email,
       confirmedAt,
       document,

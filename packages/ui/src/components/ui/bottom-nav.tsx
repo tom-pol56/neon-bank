@@ -1,5 +1,5 @@
 /*
- * BottomNav — ours, not a shadcn file: the mockups' bottom bar (3.1.1), icons only, the current one
+ * BottomNav — ours, not a shadcn file: the mockups' bottom bar, icons only, the current one
  * lime, the rest in secondary grey. Only places that exist are in it (the mockups' scan and profile have no screen).
  * Icons only, as drawn: each item names itself to a screen reader and marks the current page with `aria-current`.
  */

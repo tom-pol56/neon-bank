@@ -1,6 +1,6 @@
 /*
- * 1.5 Account created (mockup 1.5.1 «Congratulations!»), drawn as the mockups' success screen.
- * Mine (UX audit): one success screen instead of three in a row; the note says what identity verification needs and
+ * Account created, on the success screen.
+ * One success screen instead of three in a row; the note says what identity verification needs and
  * how long it takes, so the next step is not a surprise; the action names it («Verify Identity», not «Awesome!»).
  */
 import { Button } from "@neon/ui/components/button"

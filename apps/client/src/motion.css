@@ -236,7 +236,7 @@
 
 /* ---------- face check ---------- */
 
-/* The prototype's 2.6.2 → 2.6.1: out of the oval, 1.6 s ease-out into it. */
+/* The head comes in: out of the oval, 1.6 s ease-out into it. */
 .face-seek {
   transition: transform var(--nb-motion-camera) var(--nb-ease-camera);
 }

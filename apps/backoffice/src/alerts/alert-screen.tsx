@@ -10,9 +10,8 @@ import { RULES } from "@neon/case"
 import { Badge } from "@neon/ui/components/badge"
 import { EmptyState } from "@neon/ui/components/empty-state"
 import { formatMoment } from "../application/view.ts"
-import { follow } from "../navigation.ts"
 import { useAccounts, useHeld } from "../prototype.tsx"
-import { AppBar, BackLink, SectionTabs } from "../shell.tsx"
+import { AppBar, BackLink, SectionTabs, TextLink } from "../shell.tsx"
 import { AccountCard, AlertHistory, ClientAnswer, WhatHappened, WhatTheBankKnows } from "./alert-cards.tsx"
 import { AlertDecisionBar, useAlertDecision } from "./alert-decision.tsx"
 import { alertRows, paymentsCount, statusOf, whatHappened } from "./alerts.ts"
@@ -30,7 +29,7 @@ export function AlertScreen({ id }: { id: string }) {
         <AppBar />
         <SectionTabs section="alerts" className="px-(--nb-page-px) pt-2" />
         <main className="border-t border-line-subtle bg-surface-card p-(--nb-page-px)">
-          <EmptyState title={`There is no alert ${id}`} actions={<a href="?alerts" onClick={follow} className="text-sm font-semibold text-(color:--nb-link-fg) outline-none hover:underline focus-visible:focus-ring">All Alerts</a>}>It may have been opened from an old link.</EmptyState>
+          <EmptyState title={`There is no alert ${id}`} actions={<TextLink href="?alerts">All Alerts</TextLink>}>It may have been opened from an old link.</EmptyState>
         </main>
       </div>
     )

@@ -1,9 +1,9 @@
 /*
- * The card: not in the mockups, drawn in their style from Home's card (3.1.1).
- * A tab: the title in the top bar. The card large, its details on it (no block of
- * details, as bank apps do): the full number with Copy, the expiry, and CVV, which shows the code and hides it
- * again after 30 seconds; Freeze with a switch; the monthly limit with what is spent, changed in a sheet. No list of the
- * card's payments: nothing in the flow makes one, so it was always empty; History has them. Freeze, the limit and the CVV go through the prototype's server; every change through the model.
+ * The card, a tab: the title in the top bar, the card large with its details on it: the full number with Copy, the
+ * expiry, and the CVV, which shows itself on a press and hides again after 30 seconds. Under it Freeze, a switch, and
+ * the monthly limit with what is spent, changed in a sheet. The card's payments are in History: nothing in the flow
+ * makes one, so a list here would always be empty. Freeze, the limit and the CVV go through the prototype's server;
+ * every change through the model.
  */
 import { useEffect, useRef, useState } from "react"
 import { balance, CARD_LIMIT, cardSpentIn, formatMoney, move, parseAmount, type Account, type MoneyAction } from "@neon/case"

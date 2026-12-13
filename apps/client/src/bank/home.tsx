@@ -1,8 +1,9 @@
 /*
- * The bank's Home (mockup 3.1.1): the greeting, the card (it opens the Card tab; an eye hides
- * the balance), three verbs (Add Money, Send, Request), the requests still waiting and the last transactions, See All.
- * The same screen before and after verification: until the application is verified the account is locked, the card is not issued, the actions are disabled and the row says why, and the
- * status of the application stands above the history with its button.
+ * The bank's Home: the greeting, the card (it opens the Card tab; an eye hides the balance), three verbs (Add Money,
+ * Send, Request), the requests still waiting and the last transactions, See All.
+ * The same screen before and after verification: until the application is verified the account is locked, the card is
+ * not issued, the actions are disabled and the row says why, and the status of the application stands above the history
+ * with its button.
  */
 import { appealWaiting, balance, clientReads, formatMoney, mayAppeal, openRequest, type Account, type Application, type Review, type Transaction } from "@neon/case"
 import { ActionTile } from "@neon/ui/components/action-tile"

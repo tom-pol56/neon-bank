@@ -1,5 +1,5 @@
 /*
- * Switch — Base UI Switch, as the mockups' `toggle` (screen 2.2.1): a pill with a white thumb, 52 × 32 in L and
+ * Switch — Base UI Switch, as the mockups' `toggle`: a pill with a white thumb, 52 × 32 in L and
  * smaller in M and S (`switch-*`); the track is lime when on (olive in light) and the control edge colour when off.
  * Ours, not a shadcn file. Hover and pressed are washes; disabled is one grey, never opacity; the shared focus ring.
  */

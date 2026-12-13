@@ -1,5 +1,5 @@
 /*
- * FileInput — attach one file, as the mockups' «Utility bill» row (screens 2.13.x): a field with the name on the
+ * FileInput — attach one file, as the mockups' «Utility bill» row: a field with the name on the
  * left and a plus at the end; once a file is attached the field shows its name with a lime edge and a cross removes
  * it. Ours, not a shadcn file. The real <input type="file"> stays in the page (visually hidden), so the keyboard and
  * screen readers reach it; the field is its label. Type and size are checked here, so the error is immediate.

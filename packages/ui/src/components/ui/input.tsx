@@ -4,13 +4,13 @@
  *   - a box around the input (data-slot="input") carries the edge, so a leading icon and the clear button sit inside
  *     the field; edge by state (rest → valid → active → error) lives in index.css, where the order of the rules is
  *     the meaning;
- *   - two ways to name a field, as in the mockups (screens 2.10.1–2.10.3, 1.3.3): with a leading `icon` the field
+ *   - two ways to name a field, as in the mockups: with a leading `icon` the field
  *     shows only its placeholder; without one, `label` floats — it sits where the placeholder would be while the
  *     field is empty and idle, and moves up as a small caption once the field is active or has a value;
  *   - `inRow`: the field stands in one row with a button (search, filters): the button's height, no floating label —
  *     a `label` becomes the placeholder and the accessible name;
  *   - `onClear` shows a clear button while the field is active and has a value;
- *   - a password field shows a show/hide button at the end (screens 1.2.x, 1.3.x); `aria-pressed` says its state;
+ *   - a password field shows a show/hide button at the end; `aria-pressed` says its state;
  *   - sizes from the density; fields are taller than buttons in M and L (field-h); 16 px text in the touch density (iOS zooms into smaller inputs);
  *   - `valid`: the value is accepted (lime edge in dark, green in light) — error is `aria-invalid`;
  *   - lime icon and caret, as in the mockups; disabled is one grey (the placeholder too), never opacity;

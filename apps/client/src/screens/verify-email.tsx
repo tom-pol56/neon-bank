@@ -1,9 +1,6 @@
 /*
- * 1.4 Verify email (mockups 1.4.1–1.4.4 «Two-factor authentication»).
- * From the mockup: six code cells with lime edges once filled, a lime «resend» action, one primary action.
- * Mine (UX audit): where the code went (the masked email), a resend timer, real error texts with attempts left.
- * The numeric keypad in the mockup is the phone's own keyboard (inputmode="numeric"), not drawn.
- * Look measured from the mockup: the lede in white 16, the resend action lime semibold above «Verify».
+ * Verify email: six code cells, where the code went (the masked email), a timer before it can be sent again, and errors
+ * that say how many attempts are left.
  */
 import { useEffect, useState } from "react"
 import { Button } from "@neon/ui/components/button"
@@ -87,7 +84,7 @@ export function VerifyEmail({ email, onBack, onVerified }: { email: string; onBa
           disabled={blocked}
           onValueChange={(v) => { setCode(v); if (error !== "" && !blocked) setError("") }}
         />
-        {error ? <FieldError>{error}</FieldError> : <FieldDescription>Prototype: any 6 digits work; the switch below the phone sets the answer</FieldDescription>}
+        {error ? <FieldError>{error}</FieldError> : <FieldDescription>Prototype: any 6 digits work</FieldDescription>}
       </Field>
     </Screen>
   )

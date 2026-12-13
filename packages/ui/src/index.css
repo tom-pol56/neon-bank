@@ -68,7 +68,7 @@
   }
 
   /*
-   * Floating label (screens 2.10.1–2.10.3 of the mockups): idle and empty, the label sits where the placeholder
+   * Floating label: idle and empty, the label sits where the placeholder
    * would be; active or filled, it moves up as a 12/16 caption and the value sits under it. Raised by
    * :focus-within or a non-empty input (`:not(:placeholder-shown)`, the input keeps a " " placeholder).
    * Raised geometry from tokens (shape.mjs, FIELD_FLOAT): label line, gap, value line; what is left of the field

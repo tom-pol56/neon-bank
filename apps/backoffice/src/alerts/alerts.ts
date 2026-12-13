@@ -21,7 +21,7 @@ export const statusOf = (r: Review) => (waitingAppeal(r) ? { label: "Restricted,
 /** «2 payments» under the newest one, when the case holds more than one. */
 export const paymentsCount = (row: AlertRow) => (row.payments.length > 1 ? `${row.payments.length} payments` : "")
 
-export const clientName = (a: Application | undefined, owner: string) => (a ? [a.personal.firstName, a.personal.lastName].filter(Boolean).join(" ") : owner)
+const clientName = (a: Application | undefined, owner: string) => (a ? [a.personal.firstName, a.personal.lastName].filter(Boolean).join(" ") : owner)
 
 /** Every case, the ones needing a decision first, then by the newest payment. */
 export function alertRows(accounts: Account[], applications: Application[]): AlertRow[] {

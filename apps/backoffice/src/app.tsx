@@ -1,29 +1,29 @@
 /*
  * The back-office: the queue, the application screen at `?case=NB-…`, the alerts
- * at `?alerts` and one at `?alert=RV-…`. No network,
- * nothing stored but the prototype's switches and the queue's view for the tab.
- * The examples are a scene frozen at EXAMPLES_NOW; their clock runs on from it, so a decision is dated a few seconds
- * after it, not at it. An application from the client (in the demo) runs on the real clock.
- * The prototype's strip on top says how the server answers and what it holds.
- * `store`: the demo's one store; the page then moves between the queue and a case without loading.
+ * at `?alerts` and one at `?alert=RV-…`. No network, nothing stored but the choice of data and the queue's view for
+ * the tab. What stands in for the server is in `prototype.tsx`.
+ * `store`: the demo's one store, where the phone's applications arrive.
  */
 import type { Store } from "@neon/case"
 import { OPERATORS } from "@neon/case/examples"
-import { CaseProvider } from "./application/parts.tsx"
-import { Opening } from "./application/opening.tsx"
 import { ApplicationScreen } from "./application/application-screen.tsx"
+import { CaseProvider } from "./application/case.tsx"
+import { Opening } from "./application/opening.tsx"
 import { useSearch } from "./navigation.ts"
-import { PrototypeStrip, ResponseProvider, useHeld, useTime } from "./prototype.tsx"
+import { PrototypeStrip, ServerProvider, useHeld, useTime } from "./prototype.tsx"
 import { QueueScreen } from "./queue/queue-screen.tsx"
 import { AlertScreen } from "./alerts/alert-screen.tsx"
 import { AlertsScreen } from "./alerts/alerts-screen.tsx"
 
 export function App({ store }: { store?: Store } = {}) {
   return (
-    <ResponseProvider store={store}>
-      <PrototypeStrip />
-      <Page />
-    </ResponseProvider>
+    <ServerProvider store={store}>
+      {/* Where the back-office begins: a new page opens there (navigation.ts). */}
+      <div data-backoffice-top>
+        <PrototypeStrip />
+        <Page />
+      </div>
+    </ServerProvider>
   )
 }
 

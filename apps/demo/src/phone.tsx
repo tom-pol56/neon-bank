@@ -5,18 +5,18 @@
  */
 import { StrictMode, useEffect, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { createStore, type Store } from "@neon/case"
-import { App, type PhoneControls } from "@/app"
+import { createStore } from "@neon/case"
+import { App } from "@/app"
+import "./bridge.ts"
 import "./phone.css"
 
-const parent = window.parent !== window ? (window.parent as Window & { neonStore?: Store; neonPhone?: (controls: PhoneControls) => void }) : undefined
-const store: Store = parent?.neonStore ?? createStore()
+const around = window.parent === window ? undefined : window.parent
+const store = around?.neonStore ?? createStore()
 
 function Phone() {
   const [, setVersion] = useState(0)
   useEffect(() => store.subscribe(() => setVersion((v) => v + 1)), [])
-  // The page around shows «Fill This Screen» and «Jump to» under the phone.
-  return <App embedded onApplication={store.upsert} latest={store.get} accountOf={store.account} onAccount={store.putAccount} onControls={parent?.neonPhone} />
+  return <App embedded onApplication={store.upsert} latest={store.get} accountOf={store.account} onAccount={store.putAccount} onControls={around?.neonPhone} />
 }
 
 createRoot(document.getElementById("root")!).render(

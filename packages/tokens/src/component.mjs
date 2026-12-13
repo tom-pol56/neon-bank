@@ -29,7 +29,7 @@ export const COMPONENT_COLOR = [
   ['field.icon', 'brand.strong', 'Leading icon in a field (lime)'],
   ['field.caret', 'brand.strong', 'Text caret (lime)'],
   // A checkbox: field fill, lime when checked (the mockups' checkbox_icon). Its edge is the control edge, 3:1, not the
-  // mockups' quiet one: the edge is all that shows an empty box (owner).
+  // mockups' quiet one: the edge is all that shows an empty box.
   ['checkbox.bg', 'surface.field', 'Unchecked box fill'],
   ['checkbox.border', 'border.control', 'Unchecked box edge (3:1)'],
   ['checkbox.checked', 'control.checked', 'Checked box fill (lime)'],

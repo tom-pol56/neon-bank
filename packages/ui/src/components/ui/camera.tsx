@@ -1,5 +1,5 @@
 /*
- * Camera — the parts of the mockups' camera screens (2.4.1, 2.6.1): the full-bleed view with its bar and instruction,
+ * Camera — the parts of the mockups' camera screens: the full-bleed view with its bar and instruction,
  * the frame that turns lime when the document or face is in it, the shutter, the preview of a shot. Layout and
  * controls only: what the «camera» shows is the screen's child. A camera is dark in both themes, as its picture is:
  * the lime frame would not show on a light ground.

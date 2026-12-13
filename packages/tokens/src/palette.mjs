@@ -105,7 +105,7 @@ export const ROLES = [
   ['surface.glass', 'alpha.white-80', 'alpha.glass-dark-80', 'Frosted block of the client app: a fill at 80 %, dark a step under the card'],
   ['decor.line', 'alpha.black-40', 'alpha.white-40', 'The background lines of the client app (decorative)'],
 
-  // Borders. In dark a field at rest has a quiet 1 px edge, #4D4D4D, as in the mockups (owner).
+  // Borders. In dark a field at rest has a quiet 1 px edge, #4D4D4D, as in the mockups.
   ['border.subtle', 'neutral.100', 'neutral.850', 'Dividers and card hairlines; decorative, not checked'],
   ['border.input', 'neutral.550', 'neutral.700', 'Field edge at rest (light 3:1; dark #4D4D4D, quiet by design)'],
   ['border.control', 'neutral.550', 'neutral.600', 'Edge of an unchecked checkbox, radio or switch (3:1 in both themes)'],
@@ -165,7 +165,7 @@ export const ROLES = [
   ['destructive.fill', 'red.700', 'red.400', 'Destructive button fill'],
   ['destructive.on-fill', 'neutral.0', 'neutral.950', 'Text on the destructive fill'],
 
-  // Information (blue). Tags are neutral: a second green next to the success status would only blur it (owner).
+  // Information (blue). Tags are neutral: a second green next to the success status would only blur it.
   ['info.text', 'blue.700', 'blue.300', 'Info text and icons (#0A66C2 in light)'],
   ['info.fill', 'blue.100', 'blue.900', 'Info badge and alert fill'],
   ['info.on-fill', 'blue.800', 'blue.200', 'Text on the info fill'],

@@ -18,11 +18,8 @@ import { FileInput } from "@neon/ui/components/file-input"
 import { Input } from "@neon/ui/components/input"
 import { Select } from "@neon/ui/components/select"
 import { useToast } from "@neon/ui/components/toast"
-import { NO_CONNECTION, useAutofill, useRespond } from "@/prototype"
+import { useAutofill, useSending } from "@/prototype"
 import { Screen } from "@/screen"
-
-// One case may hold several payments: asked about them all.
-const amountOf = caseAmount
 
 /** Over Home: a restriction first, then what the bank asks, then what it is checking. */
 export function ReviewNotices({ account, onAnswer, onAppeal }: { account: Account; onAnswer: (r: Review) => void; onAppeal: (r: Review) => void }) {
@@ -42,7 +39,8 @@ export function ReviewNotices({ account, onAnswer, onAppeal }: { account: Accoun
         </Alert>
       )}
       {asked.map((r) => {
-        const { t, text } = amountOf(account, r)
+        // One case may hold several payments: asked about them all.
+        const { t, text } = caseAmount(account, r)
         return (
           <Card key={r.id} as="section" variant="glass" aria-label="Action needed">
             <CardContent className="flex items-center justify-between gap-2">
@@ -69,16 +67,14 @@ export function ReviewNotices({ account, onAnswer, onAppeal }: { account: Accoun
 }
 
 export function SourceOfFunds({ account, review, onAccount, onBack, onDone }: { account: Account; review: Review; onAccount: (a: Account) => void; onBack: () => void; onDone: () => void }) {
-  const respond = useRespond()
+  const { sending, error, setError, ask } = useSending({ error: "We could not send your answer. Nothing is lost: try again." })
   const toast = useToast()
   const [source, setSource] = useState<Funds | null>(null)
   const [file, setFile] = useState<File | null>(null)
   const [fileError, setFileError] = useState("")
   const [note, setNote] = useState("")
   const [tried, setTried] = useState(false)
-  const [sending, setSending] = useState(false)
-  const [error, setError] = useState("")
-  const { t, text } = amountOf(account, review)
+  const { t, text } = caseAmount(account, review)
   useAutofill(() => {
     setSource("savings")
     setNote("Sale of my car to a friend; the contract is attached.")
@@ -87,12 +83,7 @@ export function SourceOfFunds({ account, review, onAccount, onBack, onDone }: { 
 
   async function send() {
     setTried(true)
-    if (!source || !file || sending) return
-    setSending(true)
-    setError("")
-    const answer = await respond()
-    setSending(false)
-    if (answer !== "success") return setError(answer === "error" ? "We could not send your answer. Nothing is lost: try again." : NO_CONNECTION)
+    if (!source || !file || !(await ask())) return
     const result = move(account, { type: "review-answer", review: review.id, at: new Date().toISOString(), answer: { source, note, proof: { name: file.name, type: file.type, bytes: file.size } } })
     if (!result.ok) return setError(result.error)
     onAccount(result.account)
@@ -142,23 +133,16 @@ export function AskForReview({ account, review, onAccount, onBack, onDone }: { a
  * and for a rejected application alike. `onSend` records it and answers an error or null.
  */
 export function AskToLookAgain({ lede, max, onSend, onBack, onDone }: { lede: string; max: number; onSend: (note: string) => string | null; onBack: () => void; onDone: () => void }) {
-  const respond = useRespond()
+  const { sending, error, setError, ask } = useSending({ error: "We could not send your request. Nothing is lost: try again." })
   const toast = useToast()
   const [note, setNote] = useState("")
   const [tried, setTried] = useState(false)
-  const [sending, setSending] = useState(false)
-  const [error, setError] = useState("")
   useAutofill(() => setNote("The money is from selling my car; I sent the contract."))
   const missing = note.trim() === ""
 
   async function send() {
     setTried(true)
-    if (missing || sending) return
-    setSending(true)
-    setError("")
-    const answer = await respond()
-    setSending(false)
-    if (answer !== "success") return setError(answer === "error" ? "We could not send your request. Nothing is lost: try again." : NO_CONNECTION)
+    if (missing || !(await ask())) return
     const problem = onSend(note)
     if (problem) return setError(problem)
     toast.add({ type: "success", title: "Request sent", description: "We will answer here within a working day." })

@@ -1,7 +1,6 @@
 /*
- * The demo's hints: a hint at the right moment, not a tour of steps. Only
- * where something happened and the next move is not obvious, above all where the story crosses between the phone
- * and the back-office. Each reads the page's one store and both documents (the back-office is in this page, the
+ * The demo's hints: a hint at the right moment, not a tour of steps. Only where something happened and the next move
+ * is not obvious, above all where the story crosses between the phone and the back-office. Each reads the page's one store and both documents (the back-office is in this page, the
  * phone in its frame) and shows while its moment holds, until «Got It» or until the person does the thing.
  */
 import { appealWaiting, needsDecision, waitingAppeal, type Application, type Review, type Store } from "@neon/case"
@@ -19,25 +18,31 @@ const visible = (selector: string) => [...document.querySelectorAll(selector)].f
 const tab = (name: string) => [...document.querySelectorAll("nav[aria-label=Sections] a")].find((a) => a.textContent?.startsWith(name)) ?? null
 const query = (s: State) => new URLSearchParams(s.search)
 
-/** A button inside the phone's frame, measured on this page (the frame's place plus the button's, at its scale); the
- *  whole phone when the button is not on its screen, or when no label is given. */
-function inPhone(label?: string) {
-  return (): Rect | null => {
-    const frame = document.querySelector<HTMLIFrameElement>("iframe[title=\"The client's phone\"]")
-    const doc = frame?.contentDocument
-    if (!frame || !doc) return null
-    const outer = frame.getBoundingClientRect()
-    const scale = outer.width / frame.offsetWidth
-    const inner = label ? [...doc.querySelectorAll("button")].find((b) => b.textContent?.trim() === label)?.getBoundingClientRect() : undefined
-    if (!inner) return { x: outer.x, y: outer.y, width: outer.width, height: outer.height }
-    return { x: outer.x + inner.x * scale, y: outer.y + inner.y * scale, width: inner.width * scale, height: inner.height * scale }
-  }
+/** The phone's frame and its document, once loaded. */
+function phonePage() {
+  const frame = document.querySelector<HTMLIFrameElement>("iframe[title=\"The client's phone\"]")
+  return frame?.contentDocument ? { frame, page: frame.contentDocument } : null
 }
+const buttonIn = (page: Document, label: string) => [...page.querySelectorAll("button")].find((b) => b.textContent?.trim() === label)
 
 /** The phone's screen holds a button with this label (the screen after sending has «Go to Home»). */
 function phoneHas(label: string) {
-  const doc = document.querySelector<HTMLIFrameElement>("iframe[title=\"The client's phone\"]")?.contentDocument
-  return Boolean(doc && [...doc.querySelectorAll("button")].some((b) => b.textContent?.trim() === label))
+  const phone = phonePage()
+  return phone !== null && buttonIn(phone.page, label) !== undefined
+}
+
+/** A button inside the phone, measured on this page: the frame's place plus the button's, at the frame's scale. The
+ *  whole phone when the button is not on its screen. */
+function inPhone(label: string) {
+  return (): Rect | null => {
+    const phone = phonePage()
+    if (!phone) return null
+    const outer = phone.frame.getBoundingClientRect()
+    const inner = buttonIn(phone.page, label)?.getBoundingClientRect()
+    if (!inner) return { x: outer.x, y: outer.y, width: outer.width, height: outer.height }
+    const scale = outer.width / phone.frame.offsetWidth
+    return { x: outer.x + inner.x * scale, y: outer.y + inner.y * scale, width: inner.width * scale, height: inner.height * scale }
+  }
 }
 
 // A hint on the phone points at its next move on the screen the client is on: still on the
@@ -75,8 +80,7 @@ const HINTS: Hint<State>[] = [
     instance: (s) => String(s.phone?.history.length ?? 0),
   },
   {
-    // On the phone, at Request (everything goes through the app, and the hints lead through it): the
-    // second loop is a contact paying a request, which the bank's monitoring checks. No button in the hint.
+    // The second loop begins on the phone, at Request: a contact pays a request, and the bank's monitoring checks it.
     id: "verified-home", title: "Verified",
     why: "The client's bank account is open. Go to Home on the phone to use it.",
     target: () => inPhone("Go to Home"), side: "right",
@@ -123,6 +127,7 @@ const HINTS: Hint<State>[] = [
   },
 ]
 
+/** `scene`: the applications the demo started with, so the phone's own is told from them. */
 export function DemoHints({ store, scene }: { store: Store; scene: Set<string> }) {
   const read = (): State => {
     const phone = [...store.all()].reverse().find((a) => !scene.has(a.id))

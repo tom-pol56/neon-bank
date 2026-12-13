@@ -1,6 +1,5 @@
 /*
- * TaskCard — one part of a multi-part task, as the mockups' option cards on the verification and personal data
- * screens (2.1.1, 2.7.1, 2.9.1, 2.14.1): a field-filled card with a quiet edge, a 40 px icon, a title and a line under
+ * TaskCard — one part of a multi-part task, as on the verification's and the personal data's hubs: a field-filled card with a quiet edge, a 40 px icon, a title and a line under
  * it, a round mark at the top right, and the card's action at the bottom. Done: the edge and the mark turn lime and
  * the action becomes secondary («Retake», «Edit»). Ours, not a shadcn file. Not a button itself: the action inside
  * is, so the card reads as a group with a status; its hit area is stretched over the whole card (index.css), so a

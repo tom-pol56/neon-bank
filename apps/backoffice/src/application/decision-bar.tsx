@@ -7,7 +7,8 @@ import type { RefObject } from "react"
 import { clientReads, PARTS, type Action } from "@neon/case"
 import { Alert } from "@neon/ui/components/alert"
 import { Button } from "@neon/ui/components/button"
-import { DecisionActions, useCase } from "./parts.tsx"
+import { useCase } from "./case.tsx"
+import { ClosedCase } from "./closed-case.tsx"
 import { requestedParts, willRead } from "./review.ts"
 import type { Review } from "./use-review.ts"
 import { NO_CONNECTION } from "../prototype.tsx"
@@ -81,7 +82,7 @@ export function DecisionBar({ review, barRef, statusRef }: { review: Review; bar
                 )}
               </>
             ) : (
-              <DecisionActions />
+              <ClosedCase />
             )}
           </div>
         </div>

@@ -2,10 +2,9 @@
  * Moving between the queue and a case without loading the page again: in the demo the page holds the
  * one store in memory, and a reload would empty it. A link keeps its href (a new tab, a copied link still work);
  * a plain click is taken over: the address changes with `pushState`, Back and Forward come as `popstate`.
- * A new page opens at the back-office's top, only if that top is above the window (in the demo
- * the back-office shares the page with the phone, and `scrollTo(0, 0)` threw the whole demo up to the phone). Alone,
- * the back-office's top is the page's, so a new page opens at the top as before. Back and Forward the same: the
- * browser's own restoring is off, it would put the demo's page where the last page left it.
+ * A new page opens at the back-office's top, and only if that top is above the window: in the demo the back-office
+ * shares the page with the phone, and `scrollTo(0, 0)` would throw the whole demo up to the phone. Back and Forward the
+ * same: the browser's own restoring is off, it would put the demo's page where the last page left it.
  */
 import { useSyncExternalStore, type MouseEvent } from "react"
 

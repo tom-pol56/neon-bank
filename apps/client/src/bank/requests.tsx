@@ -6,7 +6,7 @@
  *   - asked by the client («Requested · Half of the dinner»): Cancel, at once.
  * Every change through the model; news as a toast. Paying asks the prototype's server, as Send does.
  */
-import { useRef, useState } from "react"
+import { useState } from "react"
 import { balance, findPerson, formatMoney, move, partyName, TRANSFER_FEE, type Account, type MoneyRequest } from "@neon/case"
 import { Alert } from "@neon/ui/components/alert"
 import { Avatar } from "@neon/ui/components/avatar"
@@ -17,19 +17,18 @@ import { List, ListRow } from "@neon/ui/components/list-row"
 import { Sheet } from "@neon/ui/components/sheet"
 import { useToast } from "@neon/ui/components/toast"
 import { markOf } from "@/bank/words"
+import { newPaymentId } from "@/ids"
 import { usePhoneScreen } from "@/phone"
-import { useRespond } from "@/prototype"
-
-const newId = () => `T-${crypto.randomUUID().slice(0, 8).toUpperCase()}`
+import { useSending } from "@/prototype"
 
 function PayRequest({ request, account, onAccount, onClose }: { request: MoneyRequest; account: Account; onAccount: (a: Account) => void; onClose: () => void }) {
-  const respond = useRespond()
   const toast = useToast()
   const container = usePhoneScreen()
-  const [sending, setSending] = useState(false)
-  const [error, setError] = useState("")
-  const id = useRef(newId())
-  const waiting = useRef(false)
+  const { sending, error, setError, ask } = useSending({
+    error: "We could not pay the request. Nothing left your account: try again.",
+    noResponse: "We could not confirm the payment. Try again: it will not be paid twice.",
+  })
+  const [id] = useState(newPaymentId)
   const who = findPerson(request.from)!
   const name = partyName(who)
   const amount = formatMoney(request.amount)
@@ -38,18 +37,8 @@ function PayRequest({ request, account, onAccount, onClose }: { request: MoneyRe
   const blocked = trial.ok ? "" : trial.error
 
   async function pay() {
-    if (blocked || waiting.current) return
-    waiting.current = true
-    setSending(true)
-    setError("")
-    const answer = await respond()
-    waiting.current = false
-    setSending(false)
-    if (answer !== "success") {
-      setError(answer === "error" ? "We could not pay the request. Nothing left your account: try again." : "We could not confirm the payment. Try again: it will not be paid twice.")
-      return
-    }
-    const result = move(account, { type: "request-pay", id: id.current, request: request.id, at: new Date().toISOString() })
+    if (blocked || !(await ask())) return
+    const result = move(account, { type: "request-pay", id, request: request.id, at: new Date().toISOString() })
     if (!result.ok) return setError(result.error)
     onAccount(result.account)
     toast.add({ type: "success", title: `Paid ${name}`, description: `${amount} for «${request.note || "the request"}».` })

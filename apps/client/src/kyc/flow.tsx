@@ -1,6 +1,5 @@
 /*
- * Identity verification. The mockups' order, with the UX audit's steps
- * put inside it:
+ * Identity verification, step by step:
  *   Verify Your Identity (hub) → document: choose → camera access (once) → scan → check the photo → [back side]
  *                              → face: consent → face check
  *   → Documents Received → Personal Data (hub) → Personal Information → Background Information; Residence Address

@@ -11,21 +11,22 @@
 [data-window] {
   perspective: 1800px;
   margin-right: calc(var(--edge) * -1);
+  /* The fade is here, not on the view: a faded view is flat, and the glass would jump forward as it ends. */
+  opacity: 0;
 }
+[data-on] [data-window] { opacity: 1; transition: opacity 600ms ease-out; }
 [data-view] {
   position: relative;
   width: min(108%, 122svh);
   aspect-ratio: 2880 / 1812;
   transform-style: preserve-3d;
   transform: translateX(16%) rotateY(-34deg) rotateX(12deg);
-  opacity: 0;
   cursor: none;
   touch-action: pan-y;
 }
 [data-on] [data-view] {
   transform: rotateY(-15deg) rotateX(6deg) rotateZ(1deg);
-  opacity: 1;
-  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 600ms ease-out;
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 [data-view] > img {
   width: 100%;

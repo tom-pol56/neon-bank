@@ -2,35 +2,43 @@
 import type { ReactNode } from "react"
 import type { Store } from "@neon/case"
 import { Badge } from "@neon/ui/components/badge"
-import { Button } from "@neon/ui/components/button"
+import { Button, buttonVariants } from "@neon/ui/components/button"
 import { App as BackOffice } from "../../backoffice/src/app.tsx"
 import { PhoneColumn } from "./phone-column.tsx"
 
+const LANDING = "https://neon-bank-landing.vercel.app"
 const STEPS = ["The client sends", "The operator decides", "The client sees the answer", "Verified: the bank opens"]
 
 export function Demo({ store }: { store: Store }) {
   return (
     <div className="flex min-h-dvh flex-col bg-surface-panel">
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line-subtle bg-surface-card px-(--nb-page-px) py-3 xl:flex-nowrap">
-        <div className="flex min-w-0 flex-col gap-0.5 xl:flex-1">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line-subtle bg-surface-card px-(--nb-page-px) py-3 2xl:flex-nowrap">
+        <div className="flex min-w-0 flex-col gap-0.5 2xl:flex-1">
           <h1 className="text-base font-semibold">NEON BANK · Demo</h1>
           <p className="text-sm text-fg-secondary">One application, two apps, one store in this page. Nothing leaves it.</p>
           <p className="text-xs text-fg-secondary">A made-up bank for a design portfolio: every person, document and address is synthetic.</p>
         </div>
-        <ol aria-label="The scene" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-          {STEPS.map((step, i) => (
-            <li key={step} className="flex items-center gap-2">
-              <span aria-hidden className="flex size-6 items-center justify-center rounded-full bg-tag-fill text-xs font-semibold text-tag-on-fill tabular-nums">
-                {i + 1}
-              </span>
-              {step}
-            </li>
-          ))}
-        </ol>
-        <div data-density="s" className="shrink-0">
-          <Button variant="secondary" data-start-again onClick={() => window.location.assign(window.location.pathname)}>
-            Start Again
-          </Button>
+        {/* The steps and the buttons stay on one line; below 2xl that line goes under the words, which need the width. */}
+        <div className="flex grow flex-wrap items-center justify-between gap-x-6 gap-y-3 2xl:grow-0">
+          <ol aria-label="The scene" className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+            {STEPS.map((step, i) => (
+              <li key={step} className="flex items-center gap-2">
+                <span aria-hidden className="flex size-6 items-center justify-center rounded-full bg-tag-fill text-xs font-semibold text-tag-on-fill tabular-nums">
+                  {i + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+          <div data-density="s" className="flex shrink-0 flex-wrap gap-2">
+            <Button variant="secondary" data-start-again onClick={() => window.location.assign(window.location.pathname)}>
+              Start Again
+            </Button>
+            {/* A tab of its own: in this one the scene would be lost half-way. */}
+            <a href={LANDING} target="_blank" rel="noopener" className={buttonVariants({ variant: "secondary" })}>
+              Landing Page
+            </a>
+          </div>
         </div>
       </header>
       <div className="flex flex-1 flex-col items-center gap-(--nb-section-gap) p-(--nb-page-px) xl:flex-row xl:items-start">

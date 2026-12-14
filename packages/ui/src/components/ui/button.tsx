@@ -17,7 +17,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import { Spinner } from "./spinner"
 
-const buttonVariants = cva(
+const variants = cva(
   [
     "group/button inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap select-none",
     "rounded-(--nb-button-radius) border-(length:--nb-button-border-width) border-transparent bg-clip-border bg-origin-border",
@@ -61,8 +61,11 @@ const buttonVariants = cva(
   }
 )
 
+/** The button's classes for a link. Merged: plain, the base's transparent border would win over the variant's own. */
+const buttonVariants = (props?: Parameters<typeof variants>[0]) => cn(variants(props))
+
 type ButtonProps = ButtonPrimitive.Props &
-  VariantProps<typeof buttonVariants> & {
+  VariantProps<typeof variants> & {
     /** A request is running: the button is disabled and shows a spinner after its label. */
     loading?: boolean
   }
@@ -83,7 +86,7 @@ function Button({
       data-variant={variant ?? "primary"}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={cn(buttonVariants({ variant, size, block }), className)}
+      className={cn(variants({ variant, size, block }), className)}
       {...props}
     >
       {children}

@@ -10,6 +10,8 @@ A made-up digital bank, built code-first as a design portfolio case: the identit
 
 ![The demo: the client's phone beside the back-office; the operator has asked for the face check again and the phone says so](docs/images/demo.png)
 
+![The bank's page: coins of six currencies around the phone, to be thrown into it](docs/images/landing.png)
+
 ## What is in it
 
 | App | What it shows | Live | Run | Port |

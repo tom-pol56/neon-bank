@@ -104,6 +104,17 @@ export const WALKS = [
     },
   },
   {
+    name: "landing",
+    site: "landing",
+    size: [1440, 820],
+    async take(p, { url, shoot }) {
+      // Without motion the coins hang in their places from the start.
+      await p.goto(url.landing)
+      await p.until("document.querySelector('[data-hero]').dataset.on !== undefined", 30000, "the first screen"); await sleep(4000)
+      await shoot("landing.png", "The bank's page: coins of six currencies around the phone, to be thrown into it")
+    },
+  },
+  {
     name: "demo",
     site: "demo",
     size: [1920, 1080],

@@ -23,7 +23,7 @@ const readme = args.includes("--readme")
 const names = args.filter((a) => !a.startsWith("--"))
 mkdirSync(OUT, { recursive: true })
 
-const LIVE = { demo: "https://neon-bank-demo.vercel.app/", backoffice: "https://neon-bank-backoffice.vercel.app/", client: "https://neon-bank-client.vercel.app/" }
+const LIVE = { demo: "https://neon-bank-demo.vercel.app/", backoffice: "https://neon-bank-backoffice.vercel.app/", client: "https://neon-bank-client.vercel.app/", landing: "https://neon-bank-landing.vercel.app/" }
 const walks = WALKS.filter((w) => !names.length || names.includes(w.name))
 if (!walks.length) {
   console.log(`No walk named ${names.join(", ")}; there are ${WALKS.map((w) => w.name).join(", ")}`)
@@ -32,7 +32,7 @@ if (!walks.length) {
 const servers = []
 const url = { ...LIVE }
 if (local) {
-  for (const [i, site] of ["demo", "backoffice", "client"].entries()) {
+  for (const [i, site] of ["demo", "backoffice", "client", "landing"].entries()) {
     const server = await serveStatic(`${REPO}/apps/${site}/dist`, 4390 + i)
     servers.push(server)
     url[site] = server.url

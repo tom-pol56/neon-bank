@@ -11,8 +11,8 @@ const STEPS = ["The client sends", "The operator decides", "The client sees the 
 export function Demo({ store }: { store: Store }) {
   return (
     <div className="flex min-h-dvh flex-col bg-surface-panel">
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line-subtle bg-surface-card px-(--nb-page-px) py-3">
-        <div className="flex min-w-0 flex-col gap-0.5">
+      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-line-subtle bg-surface-card px-(--nb-page-px) py-3 xl:flex-nowrap">
+        <div className="flex min-w-0 flex-col gap-0.5 xl:flex-1">
           <h1 className="text-base font-semibold">NEON BANK · Demo</h1>
           <p className="text-sm text-fg-secondary">One application, two apps, one store in this page. Nothing leaves it.</p>
           <p className="text-xs text-fg-secondary">A made-up bank for a design portfolio: every person, document and address is synthetic.</p>
@@ -27,7 +27,7 @@ export function Demo({ store }: { store: Store }) {
             </li>
           ))}
         </ol>
-        <div data-density="s">
+        <div data-density="s" className="shrink-0">
           <Button variant="secondary" data-start-again onClick={() => window.location.assign(window.location.pathname)}>
             Start Again
           </Button>
